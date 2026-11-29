@@ -6,12 +6,28 @@ A static portfolio of three ADA University team projects, built with HTML, CSS, 
 - **Hour of AI** documents a school visit in Ramani with a student-led coding session and an ADA University presentation.
 - **Robotics** explains how a LEGO robot used reflected light to follow two routes with the same proportional controller.
 
+## Interactive resume
+
+Open the Console button or press the backtick key. Tap a suggestion or type a command and press Enter.
+
+| Command | What it shows |
+| --- | --- |
+| `help` | Available commands |
+| `whoami`, `education`, `skills` | Isa’s profile, ADA University degree program, and skill cards |
+| `achievements`, `experience` | SAT and TOEFL results, exploration badges, and ADA FinTech Club leadership |
+| `projects`, `contact` | Links to the SITE 1101 projects and GitHub |
+| `secret` | A bonus circuit Easter egg |
+| `ls`, `pwd`, `cd <page>` | List pages, show the current path, or navigate to a page |
+| `clear`, `exit` | Clear terminal output or close the console |
+| `reset`, `reset confirm` | Review and confirm a reset of saved exploration progress |
+
+Tab autocompletes a typed command. Up and Down recall recent commands. Escape closes the console.
+
 ## Gamified features
 
-- **Terminal navigation** uses the Console button or the backtick key above Tab. Type `help` to see the commands, `ls` to list pages, or `cd project_1`, `cd project_2`, or `cd project_3` to jump to a project. Use Tab to autocomplete and the arrow keys to recall commands.
-- **Logic gate lab** lets you toggle inputs A and B and watch all four gate outputs update.
-- **Bonus coding demo** lets you pick a word and see how a keyword list labels it TECH or OTHER.
-- **Robot controller demo** lets you step through reflected-light readings, steering corrections, and the resulting motor speeds.
+- Each of the eight main commands, from `help` through `contact`, earns 10 XP the first time it runs. The progress bar tracks discoveries out of eight, and discovering all eight earns **Portfolio Explorer**.
+- Run `education` and `skills` for **ADA Student**, and `achievements` and `experience` for **Beyond the Classroom**. Visit all three project pages for **SITE 1101 Field Notes** and run `secret` for **Bonus Gate**.
+- Progress persists in browser storage. The logic gate lab, keyword demo, and LEGO controller demo let visitors try the concepts on the project pages.
 
 ## Editing and publishing
 

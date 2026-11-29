@@ -72,7 +72,81 @@
     robotics: "project_3",
   };
 
-  const COMMANDS = ["help", "ls", "pwd", "whoami", "cd", "clear", "exit"];
+  // EDIT TEXT: Resume command names and descriptions shown in help.
+  const RESUME_COMMANDS = {
+    help: "show available commands",
+    whoami: "meet Isa",
+    education: "view education",
+    skills: "view technical skills",
+    achievements: "view academic results and exploration badges",
+    experience: "view club leadership",
+    projects: "open SITE 1101 project links",
+    contact: "find Isa on GitHub",
+  };
+  const SHELL_COMMANDS = {
+    ls: "list pages",
+    pwd: "show the current path",
+    "cd <page>": "open a page (also open <page>)",
+    clear: "clear the screen",
+    secret: "look for an Easter egg",
+    reset: "show how to reset exploration",
+    "reset confirm": "reset XP and badges",
+    exit: "close the console (also quit or close)",
+  };
+  const MAIN_COMMANDS = Object.keys(RESUME_COMMANDS);
+  const COMMANDS = [...MAIN_COMMANDS, "ls", "pwd", "cd", "open", "clear", "secret", "reset", "exit", "quit", "close"];
+  const PROJECTS = ["project_1", "project_2", "project_3"];
+  const PROGRESS_KEY = "isa-portfolio-progress-v1";
+  const XP_PER_COMMAND = 10;
+  const BADGES = [
+    ["ADA Student", (progress) => ["education", "skills"].every((name) => progress.commands.includes(name))],
+    ["Beyond the Classroom", (progress) => ["achievements", "experience"].every((name) => progress.commands.includes(name))],
+    ["SITE 1101 Field Notes", (progress) => PROJECTS.every((name) => progress.visits.includes(name))],
+    ["Bonus Gate", (progress) => progress.secret],
+    ["Portfolio Explorer", (progress) => MAIN_COMMANDS.every((name) => progress.commands.includes(name))],
+  ];
+
+  function readProgress() {
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+    } catch {
+      // Keep the terminal usable if storage is unavailable.
+    }
+    return {
+      commands: MAIN_COMMANDS.filter((name) => Array.isArray(saved?.commands) && saved.commands.includes(name)),
+      visits: PROJECTS.filter((name) => Array.isArray(saved?.visits) && saved.visits.includes(name)),
+      secret: saved?.secret === true,
+    };
+  }
+
+  let progress = readProgress();
+  function saveProgress() {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    } catch {
+      // Progress remains available in memory on this page.
+    }
+    renderProgress();
+  }
+
+  function unlockedBadges() {
+    return BADGES.filter(([, unlocked]) => unlocked(progress)).map(([name]) => name);
+  }
+
+  function updateProgress(change) {
+    const previous = unlockedBadges();
+    change();
+    saveProgress();
+    return unlockedBadges().filter((name) => !previous.includes(name));
+  }
+
+  function recordProjectVisit() {
+    if (PROJECTS.includes(page) && !progress.visits.includes(page)) {
+      progress.visits.push(page);
+      saveProgress();
+    }
+  }
   const PAGES = Object.keys(PATHS);
 
   const launcherWrap = document.createElement("div");
@@ -99,13 +173,23 @@
     <div class="console-window" role="dialog" aria-modal="true" aria-labelledby="console-title">
       <div class="console-bar">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="console-title">bash — isa@portfolio</span>
+        <span id="console-title">isa@portfolio · interactive resume</span>
         <button class="console-close" type="button">esc</button>
       </div>
-      <div class="console-log" aria-live="polite"></div>
+      <div class="console-progress">
+        <label for="portfolio-progress">Resume explored</label>
+        <progress id="portfolio-progress" value="0"></progress>
+        <span class="console-score" role="status"></span>
+      </div>
+      <div class="console-suggestions" role="group" aria-label="Suggested commands"></div>
+      <div class="console-log" role="log" aria-label="Console output" tabindex="0"></div>
       <form class="console-form">
         <label class="prompt" for="console-input"></label>
-        <input id="console-input" name="command" autocomplete="off" spellcheck="false" aria-label="Console command">
+        <span class="console-entry">
+          <input id="console-input" name="command" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder=" " aria-label="Console command">
+          <span class="console-cursor" aria-hidden="true"></span>
+        </span>
+        <button class="console-run" type="submit">Run</button>
       </form>
     </div>
   `;
@@ -132,7 +216,42 @@
   const input = overlay.querySelector("input");
   const promptLabel = overlay.querySelector(".prompt");
   const closeBtn = overlay.querySelector(".console-close");
-  const chrome = () => document.querySelectorAll(".status-bar, .site-header, main, .site-footer");
+  const meter = overlay.querySelector("progress");
+  const score = overlay.querySelector(".console-score");
+  const suggestions = overlay.querySelector(".console-suggestions");
+  for (const command of [...MAIN_COMMANDS, "reset"]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = command;
+    button.addEventListener("click", () => {
+      if (!navigating) run(command);
+    });
+    suggestions.append(button);
+  }
+
+  function renderProgress() {
+    meter.max = MAIN_COMMANDS.length;
+    meter.value = progress.commands.length;
+    score.textContent = `${progress.commands.length}/${MAIN_COMMANDS.length} · ${progress.commands.length * XP_PER_COMMAND} XP`;
+  }
+
+  renderProgress();
+  recordProjectVisit();
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    progress = readProgress();
+    recordProjectVisit();
+    renderProgress();
+    navigating = false;
+    input.disabled = false;
+    if (!overlay.hidden) closeConsole();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== PROGRESS_KEY && event.key !== null) return;
+    progress = readProgress();
+    renderProgress();
+  });
+  const chrome = () => document.querySelectorAll(".skip-link, .status-bar, .site-header, main, .site-footer");
 
   let history = [];
   let histIndex = -1;
@@ -171,7 +290,7 @@
   function echo(command) {
     line([
       { text: promptText() + " ", cls: "prompt" },
-      { text: command },
+      { text: command, cls: "console-typed" },
     ]);
   }
 
@@ -192,12 +311,13 @@
     if (!booted) {
       booted = true;
       // EDIT TEXT: Console welcome messages.
-      print("isa portfolio shell 1.0", "amber");
-      print("type help, or try:  cd project_1", "info");
+      print("isa portfolio shell", "amber");
+      print("Run a suggestion or type help. Each new resume command earns 10 XP.", "info");
       print("");
     }
     setPrompt();
-    input.focus();
+    if (window.matchMedia("(pointer: coarse)").matches) closeBtn.focus();
+    else input.focus();
   }
 
   function closeConsole() {
@@ -254,9 +374,9 @@
         current = PARENT[current] || "home";
         continue;
       }
-      const next = ALIAS[part.toLowerCase()];
-      if (!next) return null;
-      current = next;
+      const name = part.toLowerCase();
+      if (!Object.hasOwn(ALIAS, name)) return null;
+      current = ALIAS[name];
     }
     return current;
   }
@@ -275,23 +395,28 @@
     const cmd = pieces[0].toLowerCase();
     const args = pieces.slice(1);
 
-    if (ALIAS[cmd] && args.length === 0) {
+    if (!COMMANDS.includes(cmd) && Object.hasOwn(ALIAS, cmd) && args.length === 0) {
       go(ALIAS[cmd]);
       return;
     }
 
-    // EDIT TEXT: Console help, command output, and error messages.
+    if (args.length && !["cd", "open", "reset"].includes(cmd) && COMMANDS.includes(cmd)) {
+      print(`Try ${cmd} without arguments.`, "err");
+      return;
+    }
+
+    const discoveries = [];
+    if (MAIN_COMMANDS.includes(cmd) && !progress.commands.includes(cmd)) {
+      discoveries.push(...updateProgress(() => progress.commands.push(cmd)));
+    }
+
+    // EDIT TEXT: Console help, resume details, and command output.
     switch (cmd) {
       case "help":
-        print("help          show this list", "info");
-        print("ls            list pages", "info");
-        print("pwd           print the current path", "info");
-        print("whoami        print the name on the header", "info");
-        print("cd <page>     open a page", "info");
-        print("clear         clear the screen", "info");
-        print("exit          close the console", "info");
-        print("", "info");
-        print("pages: home  about  projects  project_1  project_2  project_3", "amber");
+        for (const [name, description] of Object.entries({ ...RESUME_COMMANDS, ...SHELL_COMMANDS })) {
+          print(`${name.padEnd(15)} ${description}`, "info");
+        }
+        print("Try cd project_1 or type a page shortcut such as home or robotics.", "amber");
         break;
       case "ls":
         PAGES.forEach((key) => {
@@ -302,7 +427,44 @@
         print(PATHS[page], "ok");
         break;
       case "whoami":
-        print("Isa Hatamzade", "ok");
+        print("Isa Hatamzade · first-year Information Technology student at ADA University.", "ok");
+        print("I work on digital logic, coding outreach, and robotics.");
+        break;
+      case "education":
+        print("ADA University · BS in Information Technology", "ok");
+        break;
+      case "skills":
+        showSkills();
+        break;
+      case "achievements":
+        print("SAT 1490 · TOEFL 100", "ok");
+        print("Exploration badges", "amber");
+        for (const [name, unlocked] of BADGES) {
+          print(`${unlocked(progress) ? "Unlocked" : "Locked"} · ${name}`);
+        }
+        break;
+      case "experience":
+        print("Co-founder and Vice President · ADA FinTech Club", "ok");
+        break;
+      case "projects":
+        print("SITE 1101 projects", "amber");
+        for (const key of PROJECTS) printLink(LABELS[key], new URL(HREFS[key], siteRoot));
+        break;
+      case "contact":
+        printLink("GitHub · ishtlyv2009-jpg", "https://github.com/ishtlyv2009-jpg");
+        break;
+      case "secret":
+        if (!progress.secret) discoveries.push(...updateProgress(() => { progress.secret = true; }));
+        print("Bonus circuit found: 1 XOR 1 = 0. Even the Easter egg turns its LED off.", "amber");
+        break;
+      case "reset":
+        if (args.join(" ") === "confirm") {
+          progress = { commands: [], visits: [], secret: false };
+          saveProgress();
+          print("Exploration reset. Try help to start again.", "ok");
+        } else {
+          print("Type reset confirm to clear saved XP, project visits, and badges.", "info");
+        }
         break;
       case "clear":
         log.replaceChildren();
@@ -329,8 +491,39 @@
       }
       default:
         print(`command not found: ${cmd}`, "err");
-        print("type help", "info");
+        print("Type help or choose a suggested command.", "info");
     }
+    discoveries.forEach((name) => print(`Badge unlocked · ${name}`, "amber"));
+  }
+
+  function printLink(label, href) {
+    const row = document.createElement("div");
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = label;
+    row.append(link);
+    log.append(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function showSkills() {
+    // EDIT TEXT: Skill cards describe work shown on the portfolio.
+    const skills = [
+      ["Web development", "HTML, CSS, JavaScript, and Git"],
+      ["Digital logic", "Transistor circuits and truth tables"],
+      ["LEGO robotics", "Color sensing and proportional motor control"],
+    ];
+    const cards = document.createElement("ul");
+    cards.className = "console-skills";
+    for (const [name, detail] of skills) {
+      const card = document.createElement("li");
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+      card.append(heading, detail);
+      cards.append(card);
+    }
+    log.append(cards);
+    log.scrollTop = log.scrollHeight;
   }
 
   function complete(value) {
@@ -340,7 +533,7 @@
     let token;
 
     if (!value.trim() || (!value.includes(" ") && !endsWithSpace)) {
-      pool = [...COMMANDS, ...PAGES];
+      pool = [...new Set([...COMMANDS, ...PAGES])];
       token = value.trim();
     } else if (tokens[0].toLowerCase() === "cd" || tokens[0].toLowerCase() === "open") {
       pool = PAGES;
@@ -388,9 +581,12 @@
   });
 
   input.addEventListener("keydown", (event) => {
-    if (event.key === "Tab") {
-      event.preventDefault();
-      input.value = complete(input.value);
+    if (event.key === "Tab" && !event.shiftKey && input.value.trim()) {
+      const completed = complete(input.value);
+      if (completed !== input.value) {
+        event.preventDefault();
+        input.value = completed;
+      }
       return;
     }
     if (event.key === "ArrowUp") {
@@ -409,6 +605,15 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && !overlay.hidden) {
+      const focusable = [...dialog.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), [tabindex="0"]')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
     if (event.key === "Escape" && !overlay.hidden) {
       event.preventDefault();
       closeConsole();

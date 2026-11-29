@@ -238,7 +238,7 @@ main {
 
 .hero h1 {
   font-size: clamp(1.75rem, 6vw, 4.5rem);
-  font-size: min(4.5rem, 11cqi);
+  font-size: min(4.5rem, 9.5cqi);
   overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -817,7 +817,8 @@ th {
 
 .console-window {
   width: min(720px, 100%);
-  height: min(480px, calc(100vh - 2.4rem));
+  height: min(38rem, calc(100vh - 2.4rem));
+  height: min(38rem, calc(100dvh - 2.4rem));
   display: flex;
   flex-direction: column;
   background: #0b1015;
@@ -912,7 +913,7 @@ th {
   .split,
   .panel-grid,
   .gate-outs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dir-list a {
@@ -965,4 +966,142 @@ th {
 .project-video {
   object-fit: contain;
   background: #000;
+}
+
+.console-progress {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.95rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.console-progress progress {
+  width: 100%;
+  height: 0.65rem;
+  accent-color: var(--green);
+}
+
+.console-score {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.console-suggestions {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.95rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.console-suggestions button,
+.console-run {
+  flex: none;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--bg-raise);
+  color: var(--cyan);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.console-suggestions button:hover,
+.console-run:hover {
+  border-color: var(--green);
+}
+
+.console-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.console-skills li {
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+}
+
+.console-skills strong {
+  display: block;
+  color: var(--green);
+}
+
+.console-entry {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.console-entry input {
+  width: 100%;
+}
+
+.console-cursor {
+  display: none;
+  position: absolute;
+  inset: 0.28rem auto 0.28rem 2px;
+  width: 2px;
+  background: var(--green);
+  pointer-events: none;
+}
+
+.console-entry input:focus:placeholder-shown {
+  caret-color: transparent;
+}
+
+.console-entry input:focus:placeholder-shown + .console-cursor {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .console-cursor {
+    animation: console-blink 1.2s step-end 4;
+  }
+
+  .console-typed {
+    display: inline-block;
+    max-width: 100%;
+    animation: console-type 180ms steps(8, end);
+  }
+}
+
+@keyframes console-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes console-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (max-width: 480px) {
+  .console-overlay {
+    padding: 0.5rem;
+  }
+
+  .console-window {
+    height: calc(100dvh - 1rem);
+  }
+
+  .console-form {
+    flex-wrap: wrap;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .console-form .prompt {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+  }
+
+  .console-entry input {
+    font-size: 1rem;
+  }
 }
