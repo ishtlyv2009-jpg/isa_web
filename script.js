@@ -1,5 +1,7 @@
 (() => {
   const page = document.body.dataset.page || "home";
+  // Resolve console destinations from script.js at the site root.
+  const siteRoot = new URL(".", document.currentScript.src);
 
   const PATHS = {
     home: "~",
@@ -12,11 +14,11 @@
 
   const HREFS = {
     home: "index.html",
-    about: "about.html",
-    projects: "projects.html",
-    project_1: "project_1.html",
-    project_2: "project_2.html",
-    project_3: "project_3.html",
+    about: "html/about.html",
+    projects: "html/projects.html",
+    project_1: "html/project_1.html",
+    project_2: "html/project_2.html",
+    project_3: "html/project_3.html",
   };
 
   // EDIT TEXT: Page descriptions shown by the console's ls command.
@@ -223,7 +225,7 @@
     navigating = true;
     input.disabled = true;
     window.setTimeout(() => {
-      window.location.href = HREFS[key];
+      window.location.href = new URL(HREFS[key], siteRoot).href;
     }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280);
   }
 
