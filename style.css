@@ -232,8 +232,14 @@ main {
   margin-bottom: 1.6rem;
 }
 
+.hero > :first-child {
+  container-type: inline-size;
+}
+
 .hero h1 {
-  font-size: clamp(2.7rem, 9vw, 6.2rem);
+  font-size: clamp(1.75rem, 6vw, 4.5rem);
+  font-size: min(4.5rem, 11cqi);
+  overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.9;
@@ -241,6 +247,7 @@ main {
 }
 
 .hero h1 span {
+  display: block;
   color: var(--green);
 }
 
@@ -353,7 +360,7 @@ main {
   margin: 0;
 }
 
-.readout div {
+.readout dl > div {
   display: grid;
   grid-template-columns: 4.5rem 1fr;
   gap: 0.6rem;
@@ -921,12 +928,19 @@ th {
 
   .site-nav {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .site-nav a,
   .site-nav .console-launcher-wrap {
     flex: 1;
     text-align: center;
+    white-space: nowrap;
+  }
+
+  .site-nav a,
+  .console-launcher {
+    padding-inline: 0.5rem;
   }
 
   .console-launcher {
@@ -946,4 +960,9 @@ th {
   html { scroll-behavior: auto; }
   .panel { transition: none; }
   .panel:hover { transform: none; }
+}
+
+.project-video {
+  object-fit: contain;
+  background: #000;
 }
