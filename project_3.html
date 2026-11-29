@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isa Hatamzade — Robotics</title>
+  <meta name="description" content="Project 3: Robotics. Step through a sense, decide, act control loop.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="project_3">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="status-bar">
+    <span>isa@portfolio <strong>~/project_3</strong></span>
+    <span>shell ready · press `</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">IH</span>
+      <span class="brand-name">Isa Hatamzade</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+    </nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="kicker"><span class="led" aria-hidden="true"></span> project_3 / robotics</p>
+        <h1>Robotics</h1>
+        <p class="lede">A robot is a loop with a body. It reads the world, picks a move, and sends that move to the motors. Then it does it again.</p>
+      </div>
+      <nav class="project-switch" aria-label="Choose a project">
+        <a href="project_1.html">01 Logic gates</a>
+        <a href="project_2.html">02 Hour of AI</a>
+        <a href="project_3.html" aria-current="page">03 Robotics</a>
+      </nav>
+      <section class="lab" id="robot-lab" aria-label="Control loop sketch">
+        <div class="lab-head"><span>control loop</span><span>step the sketch</span></div>
+        <ol class="loop">
+          <li data-step="sense">sense</li>
+          <li data-step="decide">decide</li>
+          <li data-step="act">act</li>
+        </ol>
+        <button id="robot-tick" type="button">Tick</button>
+        <p class="lab-log" data-robot-log>waiting for a tick.</p>
+      </section>
+      <div class="stack">
+        <article class="prose-card">
+          <h2>Sense, decide, act</h2>
+          <p><strong>Sense.</strong> A range finder, a line sensor, a bump switch. The reading is a number or a bit, not "the world" itself.</p>
+          <p><strong>Decide.</strong> A rule or a controller. The sketch uses a threshold: far means drive, close means turn. A braver robot might use a PID loop or a learned policy. The shape is the same.</p>
+          <p><strong>Act.</strong> Motor commands. Forward, stop, pivot. The next sensor reading tells you whether the action did what you hoped.</p>
+        </article>
+        <article class="prose-card">
+          <h2>Why the loop never finishes</h2>
+          <p>One decision is not a behavior. The robot has to close the loop, because the world moves and the sensors are noisy. Miss the loop and you get a machine that acts once, then trusts an old measurement.</p>
+          <p class="muted">Press Tick to walk one frame of that loop. It is a sketch of the idea, with a distance rule and two motors.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Isa Hatamzade · personal portfolio</p>
+    <div class="footer-links">
+      <a href="https://github.com/ishtlyv2009-jpg" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="https://github.com/ishtlyv2009-jpg/isa_web" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        isa_web
+      </a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
