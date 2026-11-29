@@ -19,6 +19,7 @@
     project_3: "project_3.html",
   };
 
+  // EDIT TEXT: Page descriptions shown by the console's ls command.
   const LABELS = {
     home: "landing page",
     about: "who I am",
@@ -72,12 +73,22 @@
   const COMMANDS = ["help", "ls", "pwd", "whoami", "cd", "clear", "exit"];
   const PAGES = Object.keys(PATHS);
 
+  const launcherWrap = document.createElement("div");
+  launcherWrap.className = "console-launcher-wrap";
+
   const launcher = document.createElement("button");
   launcher.className = "console-launcher";
   launcher.type = "button";
   launcher.setAttribute("aria-haspopup", "dialog");
   launcher.setAttribute("aria-expanded", "false");
+  // EDIT TEXT: Console button, first-use hint, and dialog labels.
   launcher.innerHTML = `&gt;_ console <kbd>\`</kbd>`;
+
+  const consoleHint = document.createElement("span");
+  consoleHint.className = "console-hint";
+  consoleHint.setAttribute("aria-hidden", "true");
+  consoleHint.innerHTML = 'try it :) <span>↑</span>';
+  launcherWrap.append(launcher, consoleHint);
 
   const overlay = document.createElement("div");
   overlay.className = "console-overlay";
@@ -98,9 +109,20 @@
   `;
 
   const nav = document.querySelector(".site-nav");
-  if (nav) nav.append(launcher);
-  else document.body.append(launcher);
+  if (nav) nav.append(launcherWrap);
+  else document.body.append(launcherWrap);
   document.body.append(overlay);
+
+  const hintStorageKey = "portfolio-console-opened";
+  function hideSeenConsoleHint() {
+    try {
+      if (sessionStorage.getItem(hintStorageKey)) consoleHint.hidden = true;
+    } catch {
+      // Storage can be unavailable when opening pages directly from disk.
+    }
+  }
+  hideSeenConsoleHint();
+  window.addEventListener("pageshow", hideSeenConsoleHint);
 
   const dialog = overlay.querySelector(".console-window");
   const log = overlay.querySelector(".console-log");
@@ -117,6 +139,7 @@
   let lastFocus = null;
 
   function promptText() {
+    // EDIT TEXT: Console prompt prefix.
     return `isa@portfolio:${PATHS[page]}$`;
   }
 
@@ -151,6 +174,12 @@
   }
 
   function openConsole() {
+    consoleHint.hidden = true;
+    try {
+      sessionStorage.setItem(hintStorageKey, "true");
+    } catch {
+      // The hint stays hidden on this page even without storage.
+    }
     lastFocus = document.activeElement;
     overlay.hidden = false;
     launcher.setAttribute("aria-expanded", "true");
@@ -160,6 +189,7 @@
     });
     if (!booted) {
       booted = true;
+      // EDIT TEXT: Console welcome messages.
       print("isa portfolio shell 1.0", "amber");
       print("type help, or try:  cd project_1", "info");
       print("");
@@ -179,6 +209,7 @@
   }
 
   function go(key) {
+    // EDIT TEXT: Console navigation messages.
     if (!key || !HREFS[key]) {
       print("cd: no such page", "err");
       print("try: home, about, projects, project_1, project_2, project_3", "info");
@@ -247,6 +278,7 @@
       return;
     }
 
+    // EDIT TEXT: Console help, command output, and error messages.
     switch (cmd) {
       case "help":
         print("help          show this list", "info");
@@ -407,6 +439,7 @@
         or: a || b ? 1 : 0,
         xor: a ^ b,
       };
+      // EDIT TEXT: Live labels on the gate lab buttons.
       buttonA.textContent = `A = ${a}`;
       buttonB.textContent = `B = ${b}`;
       buttonA.setAttribute("aria-pressed", a ? "true" : "false");
@@ -438,6 +471,7 @@
           item.setAttribute("aria-pressed", item === button ? "true" : "false");
         });
         const word = button.dataset.word;
+        // EDIT TEXT: Prediction labels and explanation shown after a word is clicked.
         const label = tech.has(word) ? "TECH" : "OTHER";
         out.textContent = `${word}  →  ${label}. This toy model only checks a word list. A real Hour of AI model learns patterns from many examples, then gets tested on new ones.`;
       });
@@ -446,6 +480,7 @@
 
   const robotLab = document.querySelector("#robot-lab");
   if (robotLab) {
+    // EDIT TEXT: Messages shown as the robot lab steps through the loop.
     const script = [
       { step: "sense", text: "range finder reads 28 cm. the path is clear." },
       { step: "decide", text: "rule: if distance > 15 cm, drive forward." },

@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT TEXT: Browser tab title and search description. -->
   <title>Isa Hatamzade — Projects</title>
   <meta name="description" content="Projects by Isa Hatamzade: Building Logic Gates, Hour of AI, and Robotics.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body data-page="projects">
   <a class="skip-link" href="#content">Skip to content</a>
+  <!-- EDIT TEXT: Shell status, site name, and navigation labels. Repeat shared edits across the HTML pages. -->
   <div class="status-bar">
     <span>isa@portfolio <strong>~/projects</strong></span>
     <span>shell ready · press `</span>
@@ -30,11 +32,13 @@
   </header>
   <main id="content">
     <div class="wrap">
+      <!-- EDIT TEXT: Page label, heading, and introduction. -->
       <div class="page-head">
         <p class="kicker"><span class="led" aria-hidden="true"></span> projects / index</p>
         <h1>Projects</h1>
         <p class="lede">Three directories. Open one from the list, or from the console with <span class="inline-cmd">cd project_1</span>.</p>
       </div>
+      <!-- EDIT TEXT: Project summaries and link labels. -->
       <ul class="dir-list">
         <li>
           <a href="project_1.html">
@@ -58,8 +62,24 @@
           </a>
         </li>
       </ul>
+      <section class="prose-card project-media" aria-labelledby="media-title">
+        <!-- EDIT TEXT: Media section heading and the message shown before you add media. -->
+        <h2 id="media-title">Photos and videos</h2>
+        <p class="muted media-empty">Photos and videos coming soon.</p>
+        <div class="media-grid">
+          <!-- EDIT MEDIA: Put photos in images/. Copy the figure or link below
+               and paste it just after this comment. Replace the filename, caption, alt text, or URL.
+            <figure>
+              <img src="../images/project-photo.jpg" alt="Describe the photo" loading="lazy">
+              <figcaption>Write a photo caption here</figcaption>
+            </figure>
+            <p class="media-video"><a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch the project video on YouTube</a></p>
+          -->
+        </div>
+      </section>
     </div>
   </main>
+  <!-- EDIT TEXT: Footer credit and link labels. Change href to update a link destination. -->
   <footer class="site-footer">
     <p>Isa Hatamzade · personal portfolio</p>
     <div class="footer-links">
@@ -73,6 +93,6 @@
       </a>
     </div>
   </footer>
-  <script src="script.js"></script>
+  <script src="../script.js"></script>
 </body>
 </html>
