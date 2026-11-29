@@ -473,29 +473,32 @@
           item.setAttribute("aria-pressed", item === button ? "true" : "false");
         });
         const word = button.dataset.word;
-        // EDIT TEXT: Prediction labels and explanation shown after a word is clicked.
+        // EDIT TEXT: Labels shown after a word is clicked.
         const label = tech.has(word) ? "TECH" : "OTHER";
-        out.textContent = `${word}  →  ${label}. This toy model only checks a word list. A real Hour of AI model learns patterns from many examples, then gets tested on new ones.`;
+        out.textContent = `${word} → ${label}`;
       });
     });
   }
 
   const robotLab = document.querySelector("#robot-lab");
   if (robotLab) {
-    // EDIT TEXT: Messages shown as the robot lab steps through the loop.
-    const script = [
-      { step: "sense", text: "range finder reads 28 cm. the path is clear." },
-      { step: "decide", text: "rule: if distance > 15 cm, drive forward." },
-      { step: "act", text: "both motors set to forward." },
-      { step: "sense", text: "range finder reads 9 cm. something is close." },
-      { step: "decide", text: "rule: if distance < 15 cm, pivot right." },
-      { step: "act", text: "left motor forward, right motor stopped." },
-    ];
+    const target = 35;
+    const gain = 0.9;
+    const baseSpeed = 10;
+    const frames = [25, 35, 45].flatMap((light) => {
+      const turn = (target - light) * gain;
+      // EDIT TEXT: Messages shown as the robot lab steps through the loop.
+      return [
+        { step: "sense", text: `Port 3 measures reflected light at ${light}.` },
+        { step: "decide", text: `Turn correction = (${target} − ${light}) × ${gain} = ${turn}.` },
+        { step: "act", text: `Motor B speed ${baseSpeed - turn}. Motor C speed ${baseSpeed + turn}.` },
+      ];
+    });
     let index = 0;
     const steps = robotLab.querySelectorAll("[data-step]");
     const logLine = robotLab.querySelector("[data-robot-log]");
     robotLab.querySelector("#robot-tick").addEventListener("click", () => {
-      const frame = script[index % script.length];
+      const frame = frames[index % frames.length];
       steps.forEach((step) => {
         step.classList.toggle("active", step.dataset.step === frame.step);
       });

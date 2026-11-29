@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- EDIT TEXT: Browser tab title and search description. -->
   <title>Isa Hatamzade — Robotics</title>
-  <meta name="description" content="Project 3: Robotics. Step through a sense, decide, act control loop.">
+  <meta name="description" content="A LEGO line-following robot that uses reflected light and proportional control to follow two routes.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
       <div class="page-head">
         <p class="kicker"><span class="led" aria-hidden="true"></span> project_3 / robotics</p>
         <h1>Robotics</h1>
-        <p class="lede">A robot is a loop with a body. It reads the world, picks a move, and sends that move to the motors. Then it does it again.</p>
+        <p class="lede">Our LEGO robot followed two different routes using the same code. A color sensor measured reflected light, and a proportional controller adjusted the speeds of two motors to steer.</p>
       </div>
       <!-- EDIT TEXT: Project navigation labels. -->
       <nav class="project-switch" aria-label="Choose a project">
@@ -45,28 +45,27 @@
         <a href="project_3.html" aria-current="page">03 Robotics</a>
       </nav>
       <!-- EDIT TEXT: Lab labels and instructions. Edit live output messages in ../script.js. -->
-      <section class="lab" id="robot-lab" aria-label="Control loop sketch">
-        <div class="lab-head"><span>control loop</span><span>step the sketch</span></div>
+      <section class="lab" id="robot-lab" aria-label="Line-following controller demo">
+        <div class="lab-head"><span>control loop</span><span>step through sample readings</span></div>
         <ol class="loop">
           <li data-step="sense">sense</li>
           <li data-step="decide">decide</li>
           <li data-step="act">act</li>
         </ol>
         <button id="robot-tick" type="button">Tick</button>
-        <p class="lab-log" data-robot-log>waiting for a tick.</p>
+        <p class="lab-log" data-robot-log>Press Tick to read the first sample.</p>
       </section>
       <!-- EDIT TEXT: Project explanation headings, paragraphs, and any table labels. -->
       <div class="stack">
         <article class="prose-card">
-          <h2>Sense, decide, act</h2>
-          <p><strong>Sense.</strong> A range finder, a line sensor, a bump switch. The reading is a number or a bit, not "the world" itself.</p>
-          <p><strong>Decide.</strong> A rule or a controller. The sketch uses a threshold: far means drive, close means turn. A braver robot might use a PID loop or a learned policy. The shape is the same.</p>
-          <p><strong>Act.</strong> Motor commands. Forward, stop, pivot. The next sensor reading tells you whether the action did what you hoped.</p>
+          <h2>How the robot follows the line</h2>
+          <p>The color sensor on port 3 measures reflected light. Dark surfaces reflect less light than lighter ones. The program stores the reading in <code>light</code> and calculates a steering correction with <code>turn = (35 − light) × 0.9</code>.</p>
+          <p>The motors on ports B and C start from a base speed of 10. The program sends <code>10 − turn</code> to motor B and <code>10 + turn</code> to motor C. At a reading of 25, the correction is 9, so the motors receive speeds of 1 and 19. At the target reading of 35, both motors run at 10 and the robot goes straight. The loop pauses for 10 milliseconds before taking the next reading.</p>
         </article>
         <article class="prose-card">
-          <h2>Why the loop never finishes</h2>
-          <p>One decision is not a behavior. The robot has to close the loop, because the world moves and the sensors are noisy. Miss the loop and you get a machine that acts once, then trusts an old measurement.</p>
-          <p class="muted">Press Tick to walk one frame of that loop. It is a sketch of the idea, with a distance rule and two motors.</p>
+          <h2>One controller, two routes</h2>
+          <p>The first route was rectangular and the second had a more complicated shape. The same program handled both by reading the surface and correcting its direction at each step. At corners the robot kept adjusting until it found the line again. Small side-to-side movements showed those corrections in action.</p>
+          <p>We tuned the base speed, target reading, and proportional gain together. Excess speed leaves less time to correct. A high gain can cause abrupt turns, while a low gain can make the robot react too slowly.</p>
         </article>
       </div>
       <section class="prose-card project-media" aria-labelledby="media-title">
@@ -74,15 +73,17 @@
         <h2 id="media-title">Photos and videos</h2>
         <p class="muted media-empty">Photos and videos coming soon.</p>
         <div class="media-grid">
-          <!-- EDIT MEDIA: Put photos in images/. Copy the figure or link below
-               and paste it just after this comment. Replace the filename, caption, alt text, or URL.
+          <!-- EDIT MEDIA: Put photos in images/. Copy the figure below
+               and paste it just after this comment. Replace the filename, caption, and alt text.
             <figure>
               <img src="../images/project-photo.jpg" alt="Describe the photo" loading="lazy">
               <figcaption>Write a photo caption here</figcaption>
             </figure>
-            <p class="media-video"><a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch the project video on YouTube</a></p>
           -->
-          <p class="media-video"><a href="https://youtu.be/zsH9vHrXcCs">Watch Robotics on YouTube</a></p>
+          <!-- EDIT VIDEO: Replace the video ID in src and update the player title. -->
+          <iframe class="media-player" src="https://www.youtube-nocookie.com/embed/zsH9vHrXcCs"
+            title="LEGO robot line-following demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
       </section>
     </div>

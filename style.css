@@ -319,6 +319,14 @@ main {
   position: relative;
 }
 
+.home-portrait {
+  width: min(100%, 10rem);
+  height: auto;
+  margin: 0 auto 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
 .readout::before,
 .panel::before,
 .id-card::before {
@@ -577,7 +585,6 @@ kbd {
 }
 
 .media-grid figure,
-.media-grid .media-video,
 .media-empty {
   margin: 0;
 }
@@ -594,9 +601,12 @@ kbd {
   font-size: 0.85rem;
 }
 
-.media-video a {
+.media-player {
   display: block;
-  padding: 0.8rem 1rem;
+  width: 100%;
+  max-width: 26rem;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
   border-radius: 0.65rem;
 }

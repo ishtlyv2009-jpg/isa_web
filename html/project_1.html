@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- EDIT TEXT: Browser tab title and search description. -->
   <title>Isa Hatamzade — Building Logic Gates</title>
-  <meta name="description" content="Project 1: Building Logic Gates. Flip bits and read NOT, AND, OR, and XOR.">
+  <meta name="description" content="SITE 1101 hardware logic gates built with transistors, buttons, resistors, and LEDs.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
       <div class="page-head">
         <p class="kicker"><span class="led" aria-hidden="true"></span> project_1 / logic</p>
         <h1>Building Logic Gates</h1>
-        <p class="lede">Every digital circuit starts as a yes-or-no question. A gate is that question, written so electricity — or a click — can answer it.</p>
+        <p class="lede">Our SITE 1101 team built NOT, AND, and OR gates with transistors, buttons, resistors, and LEDs. We also worked with another team to build a bonus XOR gate.</p>
       </div>
       <!-- EDIT TEXT: Project navigation labels. -->
       <nav class="project-switch" aria-label="Choose a project">
@@ -61,26 +61,29 @@
       <!-- EDIT TEXT: Project explanation headings, paragraphs, and any table labels. -->
       <div class="stack">
         <article class="prose-card">
-          <h2>What a gate is</h2>
-          <p>Inputs are bits: 0 or 1. The gate's job is fixed, so the same inputs always make the same output. NOT flips one bit. AND is 1 only when both inputs are 1. OR is 1 when at least one input is 1. XOR is 1 when the inputs disagree.</p>
-          <p>Put gates together and you get adders, memory, and the rest of a computer. NAND and NOR are enough on their own — every other gate can be built from them.</p>
+          <h2>How the circuits work</h2>
+          <p>Each button supplies a binary input, and the LED shows the output. A pressed button represents 1. A lit LED represents 1.</p>
+          <p><strong>NOT.</strong> With the button released, the transistor is off and current flows through the LED. Pressing the button switches the transistor on and creates a path to ground that bypasses the LED, turning it off.</p>
+          <p><strong>AND.</strong> Two input transistors sit in series. Both buttons must be pressed to complete the path and switch the driver so the LED lights up.</p>
+          <p><strong>OR.</strong> Two input transistors sit in parallel. Either button can complete a path, so the LED lights when one or both buttons are pressed.</p>
+          <p><strong>Bonus XOR.</strong> We added a circuit to the OR logic that turns the LED off when both buttons are pressed. The LED lights only when exactly one button is pressed.</p>
         </article>
         <article class="prose-card">
-          <h2>AND truth table</h2>
+          <h2>Gate truth table</h2>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>A</th><th>B</th><th>AND</th></tr>
+                <tr><th>A</th><th>B</th><th>NOT A</th><th>AND</th><th>OR</th><th>XOR</th></tr>
               </thead>
               <tbody>
-                <tr><td>0</td><td>0</td><td>0</td></tr>
-                <tr><td>0</td><td>1</td><td>0</td></tr>
-                <tr><td>1</td><td>0</td><td>0</td></tr>
-                <tr><td>1</td><td>1</td><td>1</td></tr>
+                <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted">The lab above is the same table, live. Flip A and B and the AND column should match this one.</p>
+          <p class="muted">Toggle A and B in the lab above to try each row. A bright output represents a lit LED.</p>
         </article>
       </div>
       <section class="prose-card project-media" aria-labelledby="media-title">
@@ -88,15 +91,17 @@
         <h2 id="media-title">Photos and videos</h2>
         <p class="muted media-empty">Photos and videos coming soon.</p>
         <div class="media-grid">
-          <!-- EDIT MEDIA: Put photos in images/. Copy the figure or link below
-               and paste it just after this comment. Replace the filename, caption, alt text, or URL.
+          <!-- EDIT MEDIA: Put photos in images/. Copy the figure below
+               and paste it just after this comment. Replace the filename, caption, and alt text.
             <figure>
               <img src="../images/project-photo.jpg" alt="Describe the photo" loading="lazy">
               <figcaption>Write a photo caption here</figcaption>
             </figure>
-            <p class="media-video"><a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch the project video on YouTube</a></p>
           -->
-          <p class="media-video"><a href="https://youtu.be/HLQOGgnntX4">Watch Building Logic Gates on YouTube</a></p>
+          <!-- EDIT VIDEO: Replace the video ID in src and update the player title. -->
+          <iframe class="media-player" src="https://www.youtube-nocookie.com/embed/HLQOGgnntX4"
+            title="SITE 1101 hardware logic gates demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
       </section>
     </div>
