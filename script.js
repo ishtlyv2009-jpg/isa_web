@@ -13,7 +13,7 @@
   };
 
   const HREFS = {
-    home: "index.html",
+    home: "classic.html",
     about: "html/about.html",
     projects: "html/projects.html",
     project_1: "html/project_1.html",
@@ -251,7 +251,7 @@
     progress = readProgress();
     renderProgress();
   });
-  const chrome = () => document.querySelectorAll(".skip-link, .status-bar, .site-header, main, .site-footer");
+  const chrome = () => document.querySelectorAll(".skip-link, .status-bar, .bar, main, .site-footer");
 
   let history = [];
   let histIndex = -1;
@@ -338,10 +338,10 @@
       return;
     }
     if (key === page) {
-      print(`already in ${PATHS[key]}`, "info");
+      print(`${tr("already in")} ${PATHS[key]}`, "info");
       return;
     }
-    print(`opening ${PATHS[key]} …`, "ok");
+    print(`${tr("opening")} ${PATHS[key]} …`, "ok");
     navigating = true;
     input.disabled = true;
     window.setTimeout(() => {
@@ -401,7 +401,7 @@
     }
 
     if (args.length && !["cd", "open", "reset"].includes(cmd) && COMMANDS.includes(cmd)) {
-      print(`Try ${cmd} without arguments.`, "err");
+      print(`${tr("Try")} ${cmd} ${tr("without arguments.")}`, "err");
       return;
     }
 
@@ -414,13 +414,13 @@
     switch (cmd) {
       case "help":
         for (const [name, description] of Object.entries({ ...RESUME_COMMANDS, ...SHELL_COMMANDS })) {
-          print(`${name.padEnd(15)} ${description}`, "info");
+          print(`${name.padEnd(15)} ${tr(description)}`, "info");
         }
         print("Try cd project_1 or type a page shortcut such as home or robotics.", "amber");
         break;
       case "ls":
         PAGES.forEach((key) => {
-          print(`${key.padEnd(12, " ")} ${LABELS[key]}`);
+          print(`${key.padEnd(12, " ")} ${tr(LABELS[key])}`);
         });
         break;
       case "pwd":
@@ -440,7 +440,7 @@
         print("SAT 1490 · TOEFL 100", "ok");
         print("Exploration badges", "amber");
         for (const [name, unlocked] of BADGES) {
-          print(`${unlocked(progress) ? "Unlocked" : "Locked"} · ${name}`);
+          print(`${tr(unlocked(progress) ? "Unlocked" : "Locked")} · ${tr(name)}`);
         }
         break;
       case "experience":
@@ -482,7 +482,7 @@
         }
         const target = resolve(args.join(" "));
         if (!target) {
-          print(`cd: no such page: ${args.join(" ")}`, "err");
+          print(`${tr("cd: no such page")}: ${args.join(" ")}`, "err");
           print("try: home, about, projects, project_1, project_2, project_3", "info");
           break;
         }
@@ -490,10 +490,10 @@
         break;
       }
       default:
-        print(`command not found: ${cmd}`, "err");
+        print(`${tr("command not found")}: ${cmd}`, "err");
         print("Type help or choose a suggested command.", "info");
     }
-    discoveries.forEach((name) => print(`Badge unlocked · ${name}`, "amber"));
+    discoveries.forEach((name) => print(`${tr("Badge unlocked")} · ${tr(name)}`, "amber"));
   }
 
   function printLink(label, href) {
@@ -680,7 +680,7 @@
         const word = button.dataset.word;
         // EDIT TEXT: Labels shown after a word is clicked.
         const label = tech.has(word) ? "TECH" : "OTHER";
-        out.textContent = `${word} → ${label}`;
+        out.textContent = `${tr(word)} → ${tr(label)}`;
       });
     });
   }
@@ -694,9 +694,9 @@
       const turn = (target - light) * gain;
       // EDIT TEXT: Messages shown as the robot lab steps through the loop.
       return [
-        { step: "sense", text: `Port 3 measures reflected light at ${light}.` },
-        { step: "decide", text: `Turn correction = (${target} − ${light}) × ${gain} = ${turn}.` },
-        { step: "act", text: `Motor B speed ${baseSpeed - turn}. Motor C speed ${baseSpeed + turn}.` },
+        { step: "sense", text: `${tr("Port 3 measures reflected light at")} ${light}.` },
+        { step: "decide", text: `${tr("Turn correction")} = (${target} − ${light}) × ${gain} = ${turn}.` },
+        { step: "act", text: `${tr("Motor B speed")} ${baseSpeed - turn}. ${tr("Motor C speed")} ${baseSpeed + turn}.` },
       ];
     });
     let index = 0;
@@ -707,7 +707,7 @@
       steps.forEach((step) => {
         step.classList.toggle("active", step.dataset.step === frame.step);
       });
-      logLine.textContent = `${frame.step}: ${frame.text}`;
+      logLine.textContent = `${tr(frame.step)}: ${frame.text}`;
       index += 1;
     });
   }

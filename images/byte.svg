@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 49" shape-rendering="crispEdges">
+<g stroke="#050e25" stroke-width="2" fill="#edfaff">
+<path d="M24 12V5"/><path fill="#45ffe0" d="M21 2h6v5h-6z"/>
+<path fill="#597eb1" d="M3 16h42v10H3z"/>
+<path fill="#39ffea" d="M1 18h45v6H1z"/>
+<path d="M14 30h19v11h-3v3H17v-3h-3z"/>
+<path d="M12 32H8v3H6v6h6zM35 32h4v3h2v6h-6z"/>
+<path d="M11 9h24v2h4v3h2v14h-3v3H9v-3H6V14h2v-3h3z"/>
+</g>
+<path fill="#84a4d6" d="M35 11h3v4h2v12h-3v3H10v-2h24zM30 33h2v7h-3v3H18v-2h10v-2h2zM7 38h4v2H7zm29 0h4v2h-4z"/>
+<path fill="#264978" d="M11 14h21v2h3v10h-2v2H11v-2H9V16h2zM18 34h9v5h-9z"/>
+<path fill="#030e24" d="M11 16h21v2h2v7h-2v2H12v-2h-2v-7h1z"/>
+<g fill="#4cfff1"><path d="M20 35h5v2h-5zM20 45h7v2h-7z"/>
+<path d="M14 18h4v6h-4zm11 0h4v6h-4z"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.68;.7;.72;1" dur="3s" repeatCount="indefinite"/></path></g>
+</svg>

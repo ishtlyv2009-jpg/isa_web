@@ -6,7 +6,22 @@ A static portfolio of three ADA University team projects, built with HTML, CSS, 
 - **Hour of AI** documents a school visit in Ramani with a student-led coding session and an ADA University presentation.
 - **Robotics** explains how a LEGO robot used reflected light to follow two routes with the same proportional controller.
 
-## Interactive resume
+## ISA OS — The Digital Journey
+
+Open `index.html` to play the ten chapters. The map shows unlocked stops and lets visitors return to skipped challenges. Progress is saved locally under `isa-os-v1`. Sound starts muted. Restart clears Journey progress only.
+
+- `world.js` draws the waterfront and chapter environments. `images/byte.svg` is the companion sprite.
+- `journey.js` handles navigation, activities, the controller simulation and the final game. Use the arrow keys, WASD or on-screen controls for The System Glitch.
+- Robotics uses illustrative routes and starts at speed 18 and gain 1.2. Select Report settings for the original speed 10 and gain 0.9. Both use target 35.
+- Chapters 04–06 open the original project pages in a dialog. Embedded YouTube playback requires connectivity and a supported web origin.
+
+Open `classic.html` for direct access to the original portfolio. The Standard and Journey tabs switch modes. Journey opens the saved chapter. Standard opens the corresponding report, profile, or homepage. The ISA OS logo returns to the current mode’s homepage.
+
+Both modes use `shared.css` and `shared.js` for navigation, colors, typography and preferences. The language selector supports English, Azerbaijani and Russian. The sun and moon button switches themes. Preferences are stored as `isa-language` and `isa-theme`. Translations live in `languages.js`. When changing English text, update the corresponding translation key.
+
+Journey awards 100 XP for logic, 150 XP for the classifier and 200 XP for robotics. Skipping unlocks the next chapter without granting its predecessor’s reward. The console keeps a separate score.
+
+## Interactive resume in Standard Mode
 
 Open the Console button or press the backtick key. Tap a suggestion or type a command and press Enter.
 

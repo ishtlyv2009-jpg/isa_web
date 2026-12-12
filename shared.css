@@ -1,0 +1,509 @@
+:root {
+  --bg: #050b1a;
+  --panel: #0a1931;
+  --bg-raise: var(--panel);
+  --surface: #09162cf5;
+  --text: #eefaff;
+  --mint: #53ffdc;
+  --green: var(--mint);
+  --amber: var(--mint);
+  --cyan: #89eaff;
+  --muted: #c1cee4;
+  --dim: #a2bbd5;
+  --line: #354e71;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --display: Arial, sans-serif;
+  --veil: #03091bcb;
+  --action: #53ffdc;
+  --ink: #041628;
+  --green-dim: #24edcc20;
+  font: 15px/1.55 var(--mono);
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #edf6ff;
+  --panel: #f8fcff;
+  --surface: #f7fcfffa;
+  --text: #102446;
+  --mint: #00695d;
+  --cyan: #015577;
+  --muted: #294563;
+  --dim: #405674;
+  --line: #9bb4cb;
+  --veil: #ecf6ffdf;
+  --action: #006e62;
+  --ink: #fff;
+  --shadow: 0 12px 30px #12375b12;
+}
+body,
+body[data-page] {
+  isolation: isolate;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+}
+body[data-page] #city {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  image-rendering: pixelated;
+}
+body[data-page]:after,
+body.play:after {
+  position: fixed;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: var(--veil);
+  pointer-events: none;
+}
+[data-theme="light"] body:not(.play):not([data-page]):after {
+  background: linear-gradient(95deg, #f5fbff 2%, #dcedffed 42%, #b0d7ff33 75%);
+}
+[data-theme="light"] .logo g:first-of-type {
+  fill: #102446;
+}
+[data-theme="light"] .logo g:last-of-type {
+  fill: #007368;
+}
+[data-theme="light"] .logo {
+  filter: drop-shadow(0 4px #a3cddd);
+}
+.bar:not([hidden]),
+.bar nav,
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar:not([hidden]) {
+  width: 100%;
+  padding: 12px 5%;
+  min-height: 80px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+.bar .links {
+  margin-left: auto;
+}
+.bar svg {
+  color: var(--mint);
+}
+.bar #home {
+  margin: 0 16px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: bold 21px var(--mono);
+  letter-spacing: 1px;
+}
+.bar #home svg {
+  width: 31px;
+}
+.bar .modes {
+  background: var(--bg);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px;
+}
+.bar .modes a {
+  border: none;
+  background: none;
+  padding: 9px 14px;
+}
+.bar .modes .active {
+  background: var(--green-dim);
+  color: var(--mint);
+}
+.bar :is(button, a, select),
+body[data-page] :is(.btn, .project-switch a, .lab button),
+body:not([data-page]) :is(a, button:not(.node), select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font: inherit;
+  padding: 10px 14px;
+}
+.bar .links a,
+.bar #sound,
+.bar .console-launcher,
+.bar #home,
+body:not([data-page]) button.plain {
+  background: none;
+  border-color: transparent;
+}
+.bar .console-hint,
+.bar kbd {
+  display: none;
+}
+.bar #theme {
+  font-size: 21px;
+  width: 40px;
+  height: 40px;
+}
+.bar :is(button, a, select):hover,
+body :is(.lab button, .btn, a, button):hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+body[data-page]
+  :is(
+    .readout,
+    .panel,
+    .lab,
+    .dir-list a,
+    .prose-card,
+    .id-card,
+    .console-window,
+    .console-bar,
+    .console-progress,
+    .console-form,
+    .lab-log,
+    code
+  ),
+body .speech p,
+body dialog {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 9px;
+  color: var(--text);
+}
+body .hero p,
+.read,
+.controls p {
+  color: var(--muted);
+}
+body .hero .kicker {
+  color: var(--mint);
+}
+body[data-page] .wrap {
+  width: 86%;
+  max-width: 1360px;
+}
+body[data-page] .hero {
+  align-items: center;
+}
+body[data-page] h1,
+body.play h1 {
+  font: 700 clamp(31px, 3.4vw, 59px) / 1.08 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+body[data-page] .hero h1 {
+  font: 700 clamp(24px, 3vw, 48px) var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+body[data-page] .hero h1 span {
+  display: inline;
+  color: var(--text);
+}
+body[data-page] .kicker {
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+body[data-page] .led {
+  border-radius: 0;
+  width: 36px;
+  height: 2px;
+}
+body[data-page] .hero .role {
+  color: var(--mint);
+}
+body .hero a,
+body:not([data-page]) .hero a,
+body[data-page] .btn,
+body:not([data-page]) :is(a, button).primary {
+  font: bold 14px/1.55 var(--mono);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 14px 18px;
+}
+body:not([data-page]) :is(a, button).primary,
+body[data-page]
+  :is(
+    .btn-primary,
+    .lab button[aria-pressed="true"],
+    .project-switch a[aria-current]
+  ) {
+  background: var(--action);
+  color: var(--ink);
+  border-color: var(--action);
+  box-shadow:
+    0 3px #118f87,
+    0 0 16px #28fbe820;
+}
+body :is(.primary, .btn-primary):hover {
+  filter: brightness(1.12);
+}
+body .site-footer,
+body footer,
+body.play footer {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+body .node.on {
+  background: #53ffdc;
+  color: #05142a;
+}
+body .node:not(.on) {
+  color: white;
+}
+body .pilot div {
+  color: #53ffdc;
+  border-color: #53ffdc;
+}
+body #boot {
+  color: #53ffdc;
+}
+body .console-overlay {
+  --green: #53ffdc;
+  --amber: #f9bf67;
+  --text: #eefaff;
+  --muted: #c1cee4;
+  --panel: #081528;
+  --dim: #b1c1dc;
+  --cyan: #83eaff;
+  --bg: #09162c;
+}
+[data-theme="light"] .lab .on,
+[data-theme="light"] .loop .active {
+  color: #fff;
+  background: #00695d;
+}
+@media (max-width: 1000px) {
+  .bar:not([hidden]),
+  .bar nav,
+  .preferences {
+    gap: 5px;
+  }
+  .bar:not([hidden]) {
+    padding: 10px 3%;
+  }
+  .bar :is(button, a, select),
+  .bar .modes a {
+    padding: 9px;
+  }
+  .bar #home {
+    font-size: 16px;
+    margin: 0;
+  }
+}
+@media (max-width: 810px) {
+  .bar .links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .bar .preferences {
+    margin-left: auto;
+  }
+  .bar:not([hidden]) {
+    font-size: 12px;
+  }
+  .bar #home {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar .modes a {
+    padding: 9px 7px;
+  }
+  .bar #theme {
+    width: 32px;
+    height: 34px;
+  }
+  .bar #language {
+    padding: 7px 3px;
+  }
+  .bar .site-nav {
+    width: auto;
+  }
+  .bar .links > * {
+    max-width: 40%;
+  }
+  .bar .links span {
+    font-size: 12px;
+  }
+  body[data-page] .wrap {
+    width: 92%;
+  }
+  body .hero .row > * {
+    max-width: 100%;
+  }
+  body:not([data-page]) footer :is(button, button.primary, a) {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+  body.play footer {
+    justify-content: center;
+    gap: 6px;
+  }
+  body.play footer span {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+  body:not([data-page]) .split .row > * {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+@media (max-width: 640px) {
+  [data-theme="light"] body:not(.play):not([data-page]):after {
+    background: linear-gradient(#f4fbff 35%, #e7f4ffdf 52%, #b0d7ff30 77%);
+  }
+  body:not(.play) .hero {
+    padding-bottom: 30svh;
+  }
+  body:not([data-page]) .hero :is(button.primary, a) {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  body:not([data-page]) .controls :is(button, select) {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .play .node {
+    font-size: 9px;
+  }
+}
+body .gate-outs div {
+  background: var(--surface);
+}
+body.play footer span {
+  white-space: nowrap;
+}
+body.play .row:empty {
+  display: none;
+}
+body .bar #map {
+  white-space: nowrap;
+  max-width: none;
+}
+body .bar #sound svg {
+  flex: none;
+}
+body .controls button.on {
+  color: var(--ink);
+  background: var(--action);
+}
+body .bar .links .site-nav {
+  display: flex;
+}
+@media (max-width: 810px) {
+  body.play footer progress {
+    width: 36vw;
+  }
+  body.play footer span {
+    letter-spacing: 0;
+  }
+  body.play footer {
+    padding-block: 6px;
+    min-height: 64px;
+  }
+  body.play .split h1 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+  body.play .speech p {
+    padding: 7px;
+    font-size: 12px;
+  }
+  body.play main {
+    scroll-padding-bottom: 100px;
+  }
+  body.play .split {
+    gap: 10px;
+  }
+  body.play .speech {
+    margin: 7px 0;
+  }
+  body.play .reward {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  body.play .controls {
+    font-size: 12px;
+  }
+  body.play .controls label input {
+    width: 72px;
+  }
+  .bar .links button {
+    padding: 7px 9px;
+  }
+  .bar .links {
+    min-height: 34px;
+  }
+  .bar:not([hidden]) {
+    padding-block: 7px;
+  }
+  body.play .read,
+  body.play .controls > * {
+    scroll-margin-bottom: 120px;
+  }
+  body.play[data-chapter="3"] .point {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 360px) {
+  body.play[data-chapter="3"] .point {
+    font-size: 8px;
+  }
+  body.play[data-chapter="3"] .point svg {
+    display: none;
+  }
+  .bar .modes a,
+  .bar .links a {
+    padding: 8px 5px;
+  }
+  .bar:not([hidden]) {
+    font-size: 11px;
+  }
+  body.play footer progress {
+    width: 30vw;
+  }
+}
+/* Keep the mode tabs identical across both page layouts. */
+body .bar .modes a {
+  border: 0;
+  padding: 9px 12px;
+  font: inherit;
+  background: transparent;
+}
+body .bar .modes a.active {
+  background: var(--green-dim);
+  color: var(--mint);
+}
+body .bar #sound {
+  background: none;
+  border: 0;
+}
+@media (max-width: 810px) {
+  body .bar .modes a {
+    padding: 9px 6px;
+  }
+  body .bar #sound {
+    padding: 7px 9px;
+  }
+  body .bar:not([hidden]) {
+    min-height: 100px;
+  }
+  body .bar .links {
+    min-height: 39px;
+  }
+}
