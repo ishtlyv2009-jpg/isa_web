@@ -17,7 +17,7 @@ const titles = [
 const objectives = [
   "Welcome to ISA OS. Let's explore the person behind the code.",
   "Welcome, explorer. Inspect all four objects at Isa’s desk.",
-  "Follow the four stops from left to right. I’ll walk with you.",
+  "Walk me to stop 04. Use ← →, A/D or tap the next stop.",
   "Connect all eight skills to open the lab elevator.",
   "We built gates with transistors and LEDs. Solve three switch puzzles to power the classroom.",
   "Open all four laptops from our Ramani school visit, then teach a classifier.",
@@ -411,11 +411,24 @@ function explore() {
     ];
     stage.icons = paths;
   }
-  if (n === 2)
+  let stopIndex = seen.at(-1) ?? 0;
+  if (n === 2) {
+    if (!seen.length) {
+      seen.push(0);
+      save();
+    }
+    $(".controls").innerHTML = '<button data-step="-1">←</button><b></b><button data-step="1">→</button>';
+    $(".controls").querySelectorAll("button").forEach(button => {
+      button.onclick = () => stage.querySelectorAll(".point")[stopIndex + Number(button.dataset.step)]?.click();
+    });
     stage.insertAdjacentHTML(
       "beforeend",
-      '<img class="walker" alt="" src="images/byte.svg">',
+      '<span class="walker"><img src="images/byte.svg" alt=""></span>',
     );
+    const walker = $(".walker");
+    walker.ontransitionstart = () => walker.classList.add("moving");
+    walker.ontransitionend = () => walker.classList.remove("moving");
+  }
   items.forEach(([x, y, label, story], i) => {
     const el = document.createElement("button");
     el.className = "node point";
@@ -441,7 +454,18 @@ function explore() {
       el.classList.toggle("on", seen.includes(j));
       el.disabled = n === 2 && j > seen.length;
     });
-    if (n === 2) $(".walker").style.left = items[i][0] + "%";
+    if (n === 2) {
+      const walker = $(".walker");
+      walker.classList.toggle("backward", i < stopIndex);
+      walker.style.left = items[i][0] + "%";
+      stopIndex = i;
+      $(".controls b").textContent = items[i][2] + " / 04";
+      for (const button of $(".controls").querySelectorAll("button")) {
+        const target = items[i + Number(button.dataset.step)];
+        button.disabled = !target;
+        if (target) button.ariaLabel = button.textContent + " " + target[2];
+      }
+    }
     illustrate(n, seen);
     if (seen.length === items.length) {
       complete();
@@ -619,7 +643,7 @@ function arcade() {
 }
 window.addEventListener("keydown", (e) => {
   if (
-    n !== 8 ||
+    (n !== 8 && n !== 2) ||
     modal.open ||
     e.target.matches?.("select,input") ||
     e.metaKey ||
@@ -637,6 +661,13 @@ window.addEventListener("keydown", (e) => {
     "s",
     "d",
   ].indexOf({ KeyW: "w", KeyA: "a", KeyS: "s", KeyD: "d" }[e.code] || (e.key.length === 1 ? e.key.toLowerCase() : e.key));
+  if (n === 2) {
+    if (i % 4 === 0 || i % 4 === 3) {
+      e.preventDefault();
+      if (!e.repeat) $(i % 4 === 0 ? '[data-step="-1"]' : '[data-step="1"]').click();
+    }
+    return;
+  }
   if (i >= 0) {
     e.preventDefault();
     moveByte(i % 4);

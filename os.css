@@ -528,17 +528,26 @@ iframe {
 .walker {
   position: absolute;
   width: 10%;
-  top: 44%;
+  bottom: calc(20% + 22px);
   transform: translateX(-50%);
-  transition: left 0.65s;
-  animation: walk 0.45s infinite alternate;
+  pointer-events: none;
 }
-@keyframes walk {
-  to {
-    rotate: 5deg;
-    translate: 0 -3px;
-  }
+.walker img {display:block;width:100%}
+.walker.backward img {transform:scaleX(-1)}
+.walker::before,.walker::after {
+  content:"";position:absolute;bottom:-3%;left:27%;width:18%;height:12%;
+  background:#acddff;border-bottom:2px solid #284375;
 }
+.walker::after {left:55%}
+@media (prefers-reduced-motion:no-preference) {
+  .walker {transition:left .48s linear}
+  .walker.moving img {animation:walk .16s infinite alternate}
+  .walker.moving::before,.walker.moving::after {animation:stride .12s infinite alternate}
+  .walker.moving::after {animation-direction:alternate-reverse}
+}
+@keyframes walk {to {translate:0 -2px}}
+@keyframes stride {from {translate:-35% 0} to {translate:35% -45%}}
+body.play[data-chapter="2"] .controls [data-step] {min-width:48px;min-height:44px;font-size:20px;touch-action:manipulation}
 .stage:after {
   content: "";
   position: absolute;
@@ -677,3 +686,4 @@ iframe {
 ::view-transition-new(root) {
   animation: arrive 0.45s ease-out both;
 }
+body.play[data-chapter="2"] .point.on {color:#05142a}

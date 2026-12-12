@@ -459,9 +459,9 @@ const translations = {
     "az": "Xoş gəlmisiniz! İsanın masasındakı dörd əşyanı araşdırın.",
     "ru": "Добро пожаловать! Изучите четыре предмета на столе Исы."
   },
-  "Follow the four stops from left to right. I’ll walk with you.": {
-    "az": "Soldan sağa dörd dayanacağı keçin. Mən də sizinləyəm.",
-    "ru": "Пройдите четыре остановки слева направо. Я пойду с вами."
+  "Walk me to stop 04. Use ← →, A/D or tap the next stop.": {
+    "az": "Məni 04-cü dayanacağa aparın. ← → və ya A/D düymələrindən istifadə edin, yaxud növbəti dayanacağa toxunun.",
+    "ru": "Проведите меня до отметки 04. Используйте ← →, A/D или нажмите на следующую отметку."
   },
   "Connect all eight skills to open the lab elevator.": {
     "az": "Laboratoriya liftini açmaq üçün səkkiz bacarığı birləşdirin.",
