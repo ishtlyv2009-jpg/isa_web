@@ -15,10 +15,10 @@
   const HREFS = {
     home: "classic.html",
     about: "html/about.html",
-    projects: "html/projects.html",
-    project_1: "html/project_1.html",
-    project_2: "html/project_2.html",
-    project_3: "html/project_3.html",
+    projects: "classic.html#projects",
+    project_1: "classic.html#logic",
+    project_2: "classic.html#ai",
+    project_3: "classic.html#robotics",
   };
 
   // EDIT TEXT: Page descriptions shown by the console's ls command.
@@ -141,7 +141,7 @@
     return unlockedBadges().filter((name) => !previous.includes(name));
   }
 
-  function recordProjectVisit() {
+  function recordProjectVisit(page) {
     if (PROJECTS.includes(page) && !progress.visits.includes(page)) {
       progress.visits.push(page);
       saveProgress();
@@ -236,11 +236,15 @@
   }
 
   renderProgress();
-  recordProjectVisit();
+  if (page==="home"){
+    mountProjects(document.querySelector("#projects"), {
+      onStage(i){recordProjectVisit(PROJECTS[i])}
+    })
+  }
+
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     progress = readProgress();
-    recordProjectVisit();
     renderProgress();
     navigating = false;
     input.disabled = false;
@@ -342,6 +346,11 @@
       return;
     }
     print(`${tr("opening")} ${PATHS[key]} …`, "ok");
+    if(page==="home" && HREFS[key].includes("#")){
+      closeConsole()
+      document.querySelector("#"+HREFS[key].split("#")[1]).scrollIntoView()
+      return
+    }
     navigating = true;
     input.disabled = true;
     window.setTimeout(() => {
@@ -500,6 +509,7 @@
     const row = document.createElement("div");
     const link = document.createElement("a");
     link.href = href;
+    if(href.origin===location.origin && href.hash)link.onclick=closeConsole;
     link.textContent = label;
     row.append(link);
     log.append(row);
@@ -625,92 +635,6 @@
       else closeConsole();
     }
   });
-
-  const gateLab = document.querySelector("#gate-lab");
-  if (gateLab) {
-    let a = 0;
-    let b = 0;
-    const buttonA = gateLab.querySelector('[data-bit="a"]');
-    const buttonB = gateLab.querySelector('[data-bit="b"]');
-    const outs = {
-      not: gateLab.querySelector('[data-out="not"]'),
-      and: gateLab.querySelector('[data-out="and"]'),
-      or: gateLab.querySelector('[data-out="or"]'),
-      xor: gateLab.querySelector('[data-out="xor"]'),
-    };
-
-    function renderGates() {
-      const values = {
-        not: a ? 0 : 1,
-        and: a && b ? 1 : 0,
-        or: a || b ? 1 : 0,
-        xor: a ^ b,
-      };
-      // EDIT TEXT: Live labels on the gate lab buttons.
-      buttonA.textContent = `A = ${a}`;
-      buttonB.textContent = `B = ${b}`;
-      buttonA.setAttribute("aria-pressed", a ? "true" : "false");
-      buttonB.setAttribute("aria-pressed", b ? "true" : "false");
-      Object.entries(values).forEach(([key, value]) => {
-        outs[key].textContent = String(value);
-        outs[key].classList.toggle("on", value === 1);
-      });
-    }
-
-    buttonA.addEventListener("click", () => {
-      a = a ? 0 : 1;
-      renderGates();
-    });
-    buttonB.addEventListener("click", () => {
-      b = b ? 0 : 1;
-      renderGates();
-    });
-    renderGates();
-  }
-
-  const aiLab = document.querySelector("#ai-lab");
-  if (aiLab) {
-    const tech = new Set(["robot", "circuit", "sensor", "gate", "model"]);
-    const out = aiLab.querySelector("[data-ai-out]");
-    aiLab.querySelectorAll("[data-word]").forEach((button) => {
-      button.addEventListener("click", () => {
-        aiLab.querySelectorAll("[data-word]").forEach((item) => {
-          item.setAttribute("aria-pressed", item === button ? "true" : "false");
-        });
-        const word = button.dataset.word;
-        // EDIT TEXT: Labels shown after a word is clicked.
-        const label = tech.has(word) ? "TECH" : "OTHER";
-        out.textContent = `${tr(word)} → ${tr(label)}`;
-      });
-    });
-  }
-
-  const robotLab = document.querySelector("#robot-lab");
-  if (robotLab) {
-    const target = 35;
-    const gain = 0.9;
-    const baseSpeed = 10;
-    const frames = [25, 35, 45].flatMap((light) => {
-      const turn = (target - light) * gain;
-      // EDIT TEXT: Messages shown as the robot lab steps through the loop.
-      return [
-        { step: "sense", text: `${tr("Port 3 measures reflected light at")} ${light}.` },
-        { step: "decide", text: `${tr("Turn correction")} = (${target} − ${light}) × ${gain} = ${turn}.` },
-        { step: "act", text: `${tr("Motor B speed")} ${baseSpeed - turn}. ${tr("Motor C speed")} ${baseSpeed + turn}.` },
-      ];
-    });
-    let index = 0;
-    const steps = robotLab.querySelectorAll("[data-step]");
-    const logLine = robotLab.querySelector("[data-robot-log]");
-    robotLab.querySelector("#robot-tick").addEventListener("click", () => {
-      const frame = frames[index % frames.length];
-      steps.forEach((step) => {
-        step.classList.toggle("active", step.dataset.step === frame.step);
-      });
-      logLine.textContent = `${tr(frame.step)}: ${frame.text}`;
-      index += 1;
-    });
-  }
 
   document.getElementById("open-console-hero")?.addEventListener("click", openConsole);
 

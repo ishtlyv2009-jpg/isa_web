@@ -50,9 +50,9 @@ const tr = (text) => translations[text]?.[language] || text;
         ISA OS
       </a>
  <nav class="modes"><a href="${base}index.html#resume" target="_top" class="${!page ? "active" : ""}">Journey</a><a id="standard" class="${page ? "active" : ""}" href="${base}classic.html">Standard</a></nav>
- <nav class="links">${page ? `<a href="${base}html/about.html">About</a><a href="${base}html/projects.html">Projects</a><span class="site-nav"></span>` : tools}</nav>
+ <nav class="links">${page ? `<a href="${base}html/about.html">About</a><a href="${page === "home" ? "" : base + "classic.html"}#projects">Projects</a><span class="site-nav"></span>` : tools}</nav>
  <div class="preferences"><button id="theme"></button><select id="language" aria-label="Language"><option value="en">EN</option><option value="az">AZ</option><option value="ru">RU</option></select></div>`;
-  if (window.frameElement?.classList.contains("report")) bar.hidden = true;
+
   const theme = document.querySelector("#theme"),
     lang = document.querySelector("#language");
   lang.value = language;

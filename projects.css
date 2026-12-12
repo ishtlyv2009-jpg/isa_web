@@ -1,0 +1,432 @@
+/* The project trail and reading surface are shared by the portfolio and Journey. */
+body.play main.reading {
+  width: min(86%, 1200px);
+  margin: 0 auto;
+  padding: 0;
+}
+body[data-page="home"] .wrap {
+  max-width: 1200px;
+}
+#projects {
+  position: relative;
+  --accent: var(--mint);
+  --top: 76px;
+  min-width: 0;
+  text-align: left;
+}
+#projects .trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  gap: 8px;
+  padding: 12px 0;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+}
+#projects .trail strong {
+  font: 700 15px var(--mono);
+  color: var(--accent);
+  white-space: nowrap;
+  padding-right: 18px;
+  letter-spacing: 1px;
+}
+#projects .trail a {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  color: var(--muted);
+  display: block;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: 600 14px/1.4 var(--mono);
+  padding: 10px 0;
+  border-radius: 0;
+}
+#projects .trail a:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--line);
+}
+#projects .trail a:hover,
+#projects .trail a[aria-current] {
+  color: var(--accent);
+}
+#projects .trail a[aria-current]:after {
+  background: var(--accent);
+}
+#projects .report {
+  scroll-margin-top: var(--top);
+  padding: 42px 0 70px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+#projects .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+#projects .eyebrow .led {
+  display: block;
+  background: var(--accent);
+  height: 2px;
+  width: 32px;
+}
+#projects h2 {
+  font: 700 clamp(32px, 4vw, 56px) / 1.08 var(--display);
+  letter-spacing: -0.04em;
+  margin: 14px 0 18px;
+}
+#projects p {
+  margin: 0;
+  line-height: 1.63;
+}
+#projects .lede {
+  color: var(--muted);
+  max-width: 84ch;
+  font-size: clamp(15px, 1.25vw, 19px);
+  margin-bottom: 30px;
+}
+#projects h3 {
+  font: 700 clamp(20px, 1.9vw, 28px) / 1.22 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+#projects .experiment {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(16px, 2vw, 28px);
+  box-shadow: 0 12px 38px #02081926;
+}
+#projects .brief,
+#projects .result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+#projects .brief p {
+  flex: 1;
+}
+#projects .workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 3vw;
+  align-items: center;
+  margin: 22px 0 16px;
+}
+#projects canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  image-rendering: pixelated;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#projects .instruments {
+  min-width: 0;
+}
+#projects .instruments h3 {
+  font: 700 clamp(17px, 1.5vw, 23px) / 1.3 var(--mono);
+}
+#projects :is(.signals, .bits, .actions, .controls, .examples) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  align-items: center;
+}
+#projects :is(.signals, .examples) {
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+#projects .signals span {
+  padding: 6px 0;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--line);
+}
+#projects :is(.lit, .earned, .right, .selected) {
+  color: var(--accent);
+}
+#projects .signals .lit {
+  border-color: var(--accent);
+}
+#projects button,
+#projects select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 40px;
+  font: 600 14px var(--mono);
+  color: var(--text);
+  background: var(--surface);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: auto;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#projects button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#projects button:hover:not(:disabled),
+#projects button:focus-visible {
+  border-color: var(--accent);
+}
+#projects :is(.check, #run, [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--action);
+  color: var(--ink);
+  border-color: var(--action);
+}
+#projects .examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0;
+}
+#projects label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+#projects input {
+  width: 100px;
+  accent-color: var(--accent);
+}
+#projects :is(.controls p, .read, .result, figcaption) {
+  font: 14px/1.6 var(--mono);
+  color: var(--muted);
+}
+#projects .read {
+  margin-top: 10px;
+  min-height: 3em;
+}
+#projects .result {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  min-height: 40px;
+  flex-wrap: wrap;
+}
+#projects .result:not(:has(:not(:empty))) {
+  display: none;
+}
+#projects .wrong {
+  color: #ffb88d;
+}
+[data-theme="light"] #projects .wrong {
+  color: #993800;
+}
+#projects .clue {
+  margin-top: 14px;
+  color: var(--accent);
+}
+#projects .explanation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 5vw;
+  margin: 42px 0;
+}
+#projects .notes p {
+  margin: 12px 0;
+  color: var(--muted);
+}
+#projects .notes strong {
+  color: var(--text);
+}
+#projects .table-wrap {
+  overflow-x: auto;
+}
+#projects table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+#projects :is(td, th) {
+  padding: 9px 7px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+#projects tr.selected {
+  background: var(--green-dim);
+}
+#projects .media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+#projects #ai .media-grid {
+  grid-template-columns: 1fr 1.78fr 2.37fr;
+}
+#projects figure {
+  margin: 0;
+}
+#projects :is(figure img, iframe, video) {
+  display: block;
+  position: static;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+#projects :is(iframe, video) {
+  aspect-ratio: 16/9;
+}
+#projects figcaption {
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  body.play main.reading {
+    width: 92%;
+  }
+  #projects .workbench,
+  #projects .explanation {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  #projects .trail strong {
+    padding: 0;
+  }
+  #projects .trail a {
+    font-size: 12px;
+  }
+  #projects .report {
+    padding: 26px 0 38px;
+  }
+  #projects .explanation {
+    margin: 26px 0;
+  }
+}
+@media (max-width: 640px) {
+  #projects {
+    --top: 80px;
+    font-size: 14px;
+  }
+  #projects .trail {
+    padding: 6px 0;
+    gap: 5px;
+    align-items: stretch;
+  }
+  #projects .trail strong {
+    font-size: 12px;
+    align-self: center;
+    letter-spacing: 0;
+  }
+  #projects .trail a {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    padding: 8px 0;
+  }
+  #projects .brief {
+    gap: 8px;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  #projects .brief img {
+    display: none;
+  }
+  #projects .workbench {
+    gap: 16px;
+    margin: 14px 0;
+  }
+  #projects :is(button, select) {
+    padding: 8px;
+    font-size: 12px;
+  }
+  #projects :is(.signals, .read, .examples, .result, .controls p) {
+    font-size: 12px;
+  }
+  #projects .examples {
+    gap: 5px;
+  }
+  #projects input {
+    width: 80px;
+  }
+  #projects :is(.media-grid, #ai .media-grid) {
+    grid-template-columns: 1fr;
+  }
+  #projects :is(td, th) {
+    font-size: 12px;
+    padding: 6px 3px;
+  }
+  #projects .experiment {
+    padding: 12px;
+  }
+  #projects .lede {
+    margin-bottom: 18px;
+  }
+}
+#projects .trail button.top {
+  font-size: 19px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 2px 6px;
+  align-self: center;
+}
+#projects .trail button.top:hover {
+  color: var(--mint);
+}
+#projects .led {
+  box-shadow: none;
+}
+#projects .workbench canvas {
+  padding: 0;
+}
+#projects :is(.brief, .result) {
+  line-height: 1.45;
+}
+#projects .read {
+  overflow-wrap: anywhere;
+}
+#projects button[aria-pressed="true"] {
+  box-shadow: 0 2px 0 var(--line);
+}
+@media (max-width: 640px) {
+  #projects .trail a {
+    font-size: 10px;
+    white-space: normal;
+    flex: 1 1 25%;
+  }
+  #projects .trail strong {
+    font-size: 10px;
+  }
+  #projects .brief p {
+    font-size: 13px;
+  }
+  #projects .experiment .workbench {
+    margin: 12px 0;
+    gap: 10px;
+  }
+  #projects .instruments h3 {
+    margin-bottom: 10px;
+  }
+  #projects .signals {
+    margin: 8px 0;
+  }
+  #projects .trail {
+    gap: 4px;
+  }
+}

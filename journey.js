@@ -40,11 +40,6 @@ function fresh() {
     max: 0,
     seen: {},
     done: {},
-    bits: [0, 0],
-    samples: [],
-    route: 0,
-    speed: 18,
-    kp: 1.2,
   };
 }
 function restore() {
@@ -88,7 +83,11 @@ $("#sound").onclick = () => {
 const byte = '<img class="byte" src="images/byte.svg" alt="BYTE">';
 const classic = '<a href="classic.html">Standard portfolio</a>';
 window.addEventListener("pagehide", () => stash());
+let stream;
 function stop() {
+  stream?.dispose();
+  stream = null;
+  main.classList.remove("reading");
   stash();
   stash = () => {};
   cancelAnimationFrame(frame);
@@ -121,6 +120,9 @@ function landing() {
 function restart() {
   if (confirm(tr("Restart from chapter 00 and clear Journey progress?"))) {
     stash = () => {};
+    stream?.dispose();
+    stream = null;
+    clearLabs();
     state = { ...fresh(), sound: state.sound };
     save();
     modal.close();
@@ -231,17 +233,47 @@ function advance() {
   if (!n) complete();
   go(n + 1);
 }
+function showProjects(start) {
+  main.classList.add("reading");
+  main.innerHTML = '<div id="projects"></div>';
+  state.max = Math.max(state.max, 6);
+  stream = mountProjects($("#projects"), {
+    start: start - 4,
+    awards,
+    earned: state.done,
+    onStage(index) {
+      n = index + 4;
+      document.body.dataset.chapter = n;
+      $("#standard").href = "classic.html#" + projectIds[index];
+      state.at = n;
+      save();
+      projectFooter();
+    },
+    onWin(index) {
+      if (!state.done[index + 4]) {
+        state.done[index + 4] = true;
+        save();
+        beep(880);
+      }
+      projectFooter();
+    },
+  });
+}
+function projectFooter() {
+  foot.innerHTML = `<button onclick="go(n-1)">← Previous</button>
+ <span>${num(n)} / 09 &nbsp; <progress max="10" value="${Object.keys(state.done).length}" aria-label="Journey progress"></progress> · ${points()} XP</span>
+ <button class="primary" onclick="go(n+1)">${n === 6 ? tr("Future Vision") : tr("Continue")} →</button>`;
+}
 function go(i) {
+  if (stream && i >= 4 && i <= 6) {
+    stream.jump(i - 4);
+    return;
+  }
   stop();
   n = i;
   sound();
   history.replaceState(null, "", "#resume");
-  $("#standard").href =
-    i >= 4 && i <= 6
-      ? "html/project_" + (i - 3) + ".html"
-      : i >= 1 && i <= 7
-        ? "html/about.html"
-        : "classic.html";
+  $("#standard").href = i >= 1 && i <= 7 ? "html/about.html" : "classic.html";
   state.at = n;
   state.max = Math.max(n, state.max);
   state.seen[n] ??= [];
@@ -250,11 +282,10 @@ function go(i) {
   document.body.className = "play";
   document.body.dataset.chapter = n;
   skyline(n === 7);
+  if (n >= 4 && n <= 6) return showProjects(n);
   main.innerHTML = `<div class="split"><section><div class="tag">${tr("Chapter")} ${num(n)}</div>
  <h1>${titles[n]}</h1><div class="speech">${byte}<p><b>BYTE</b><br>${objectives[n]}</p></div>
- <p class="reward ok" role="status"></p><div class="row">
- ${n >= 4 && n <= 6 ? `<button onclick="popup('<iframe class=report title=Report src=html/project_${n - 3}.html></iframe>')">Project report & media ↗</button>` : ""}
- </div></section><section><div class="stage"><canvas width="400" height="200"></canvas></div>
+ <p class="reward ok" role="status"></p></section><section><div class="stage"><canvas width="400" height="200"></canvas></div>
  <div class="controls"></div><div class="read" aria-live="polite"></div></section></div>`;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     main.animate(
@@ -287,9 +318,7 @@ function go(i) {
       .join(
         " / ",
       )}</p><b>${points()} / 450 XP</b><a class="primary" href="https://github.com/ishtlyv2009-jpg">Connect on GitHub ↗</a><button onclick="restart()">Restart journey</button>`;
-  } else if (n === 4) logic();
-  else if (n === 6) race(true);
-  else if (n === 8) arcade();
+  } else if (n === 8) arcade();
   else explore();
 }
 const info = {
@@ -335,12 +364,6 @@ const info = {
     "⇄ Team|When the projectors failed in Ramani, we split the class into four laptop groups.",
     "))) Speaking|We presented ADA University and explained the code step by step.",
   ].map((s, i) => [14 + (i % 4) * 24, i < 4 ? 24 : 76, ...s.split("|")]),
-  5: [
-    "We visited the F.I. Mehdiyev Garalar Village Secondary School in Ramani, serving displaced families from Qubadli.",
-    "Neither projector connected. We switched to four small groups with one laptop each.",
-    "We presented ADA University, then wrote code step by step. Pupils asked about programming and university life.",
-    "We handed out certificates, sweets and stickers. The projector problem showed us how small groups could keep everyone involved.",
-  ].map((s, i) => [13 + i * 24, 65, "PC 0" + (i + 1), s]),
   7: [
     [
       24,
@@ -385,11 +408,6 @@ function explore() {
       "beforeend",
       '<img class="walker" alt="" src="images/byte.svg">',
     );
-  if (n === 5)
-    stage.insertAdjacentHTML(
-      "beforeend",
-      '<button class="node" style="--x:50%;--y:20%" onclick="train()">AI board</button><button class="node" style="--x:14%;--y:37%" onclick="popup(\'<img width=100% src=images/class.png alt=Classroom>\')">Photos</button>',
-    );
   items.forEach(([x, y, label, story], i) => {
     const el = document.createElement("button");
     el.className = "node point";
@@ -418,8 +436,7 @@ function explore() {
     if (n === 2) $(".walker").style.left = items[i][0] + "%";
     illustrate(n, seen);
     if (seen.length === items.length) {
-      if (n === 5) train();
-      else complete();
+      complete();
     }
   }
   update(seen.at(-1) ?? 0);
@@ -427,7 +444,7 @@ function explore() {
     $(".byte").onload = () => {
       if (n === 1) illustrate(1, seen);
     };
-  if ([1, 5, 7].includes(n)) {
+  if ([1, 7].includes(n)) {
     let pulse = 0;
     timer = setInterval(() => {
       const c = $(".stage canvas").getContext("2d");
@@ -450,244 +467,6 @@ function explore() {
     }, 230);
   }
   if (seen.length) $(".read").textContent = items[seen.at(-1)][3];
-}
-function train() {
-  const a = state.samples;
-  const examples = [[2, "Apple"], [9, "Melon"], ...a];
-  const nearest = examples.reduce((p, q) =>
-    Math.abs(q[0] - 5) < Math.abs(p[0] - 5) ? q : p,
-  );
-  $(".controls").innerHTML =
-    `<p>Demo · Nearest neighbor by weight. Apple 200 g, melon 900 g. A 500 g fruit is classified as <b>${nearest[1]}</b> · ${tr("because the closest example weighs")} ${nearest[0] * 100} ${tr("g. Add a labeled example to change the prediction.")}</p>
- <button onclick="sample(6,'Melon')">600 g melon</button><button onclick="sample(4,'Apple')">400 g apple</button>`;
-  if (a.length && state.seen[5].length === 4) {
-    document.body.classList.remove("think");
-    complete();
-  } else document.body.classList.add("think");
-}
-function sample(w, label) {
-  state.samples = [[w, label]];
-  save();
-  beep();
-  train();
-}
-function logic() {
-  const [a, b] = state.bits,
-    outputs = [a & b, a | b, a ^ b, 1 - a],
-    seen = state.seen[4];
-  const tests = [a && b, !a && b, a && !b];
-  if (tests[seen.length]) {
-    seen.push(seen.length);
-    save();
-  }
-  illustrate(4, seen, outputs);
-  clearInterval(timer);
-  let phase = 0;
-  timer = setInterval(() => {
-    phase = (phase + 1) % 8;
-    const c = $(".stage canvas").getContext("2d");
-    outputs.forEach((v, i) => {
-      if (!v) return;
-      c.fillStyle = "#58ffde";
-      c.fillRect(40 + i * 96, 71, 3, 18);
-      c.fillStyle = "white";
-      c.fillRect(40 + i * 96, 85 - phase * 2, 3, 3);
-    });
-  }, 100);
-  $(".controls").innerHTML =
-    `<p>${["1 / 3 · Light AND by pressing both switches.", "2 / 3 · Light OR using B alone.", "3 / 3 · Light XOR using A alone.", "Logic module activated. Try any combination."][seen.length]}</p>` +
-    [a, b]
-      .map(
-        (v, i) =>
-          `<button class="${v ? "on" : ""}" onclick="state.bits[${i}]^=1;save();beep();logic()">${i ? "B" : "A"} = ${v}</button>`,
-      )
-      .join("") +
-    outputs
-      .map(
-        (v, i) =>
-          `<span class="${v ? "ok" : ""}">${["AND", "OR", "XOR", "NOT A"][i]} ${v}</span>`,
-      )
-      .join("");
-  if (seen.length === 3) complete();
-}
-function race(resume = false) {
-  cancelAnimationFrame(frame);
-  const stage = $(".stage");
-  const ctx = $(".stage canvas").getContext("2d");
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute(
-    "d",
-    state.route
-      ? "M90 42 H140 C185 42 160 97 207 97 S242 42 300 42 C390 42 390 158 300 158 H90 C12 158 12 42 90 42Z"
-      : "M90 38 H310 A52 52 0 0 1 362 90 V110 A52 52 0 0 1 310 162 H90 A52 52 0 0 1 38 110 V90 A52 52 0 0 1 90 38Z",
-  );
-  const length = path.getTotalLength(),
-    track = new Path2D(path.getAttribute("d"));
-  const points = Array.from({ length: Math.ceil(length) }, (_, i) =>
-    path.getPointAtLength(i),
-  );
-  let x = 90,
-    y = 38,
-    angle = 0,
-    at = 0,
-    running = false,
-    last = 0,
-    light = 35,
-    turn = 0;
-  if (resume === true && state.car)
-    ({ x, y, angle, at, light, turn } = state.car);
-  if (resume !== true) {
-    state.car = null;
-    save();
-  }
-  stash = () => {
-    state.car =
-      at < points.length - 1 ? { x, y, angle, at, light, turn } : null;
-    save();
-  };
-  $(".controls").innerHTML =
-    `<select aria-label="Track"><option>Rectangle</option><option>Complex</option></select>
- <button id="run">Start</button><button id="reset">Reset</button>
- <label>Speed <input type="range" min="8" max="30" value="${state.speed}"><output>${state.speed}</output></label>
- <label>Kp <input type="range" min=".1" max="2" step=".1" value="${state.kp}"><output>${state.kp}</output></label>
- <button id="preset">Report settings · 10 / 0.9</button><p>Target 35 · Illustrative routes</p>`;
-  $(".controls select").selectedIndex = state.route;
-  $(".controls select").onchange = (e) => {
-    state.route = e.target.selectedIndex;
-    state.car = null;
-    save();
-    race();
-  };
-  $("#reset").onclick = race;
-  $("#preset").onclick = () => {
-    state.speed = 10;
-    state.kp = 0.9;
-    save();
-    race();
-  };
-  document.querySelectorAll("input").forEach(
-    (el, i) =>
-      (el.oninput = () => {
-        state[i ? "kp" : "speed"] = +el.value;
-        el.nextElementSibling.textContent = el.value;
-        save();
-      }),
-  );
-  $("#run").onclick = () => {
-    cancelAnimationFrame(frame);
-    running = !running;
-    $("#run").textContent = running ? "Pause" : "Start";
-    last = performance.now();
-    if (running) tick(last);
-  };
-  function draw() {
-    ctx.fillStyle = "#aec7da";
-    ctx.fillRect(0, 0, 400, 200);
-    for (let j = 0; j < 400; j += 10)
-      for (let k = 0; k < 200; k += 10) {
-        ctx.fillStyle = "#829fc0";
-        ctx.fillRect(j, k, 2, 2);
-      }
-    ctx.strokeStyle = "#ecffff";
-    ctx.lineWidth = 22;
-    ctx.stroke(track);
-    ctx.strokeStyle = "#030a15";
-    ctx.lineWidth = 11;
-    ctx.stroke(track);
-    for (let i = 0; i < 8; i++) {
-      ctx.fillStyle = i % 2 ? "white" : "black";
-      ctx.fillRect(88, 24 + i * 4, 5, 4);
-    }
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    const box = (x, y, w, h, col) => {
-      ctx.fillStyle = col;
-      ctx.fillRect(x, y, w, h);
-    };
-    for (let j of [-14, 8]) {
-      box(-10, j, 19, 6, "#10152a");
-      for (let i = 0; i < 4; i++)
-        box(-10 + i * 5 + (at % 5), j, 2, 6, "#556485");
-    }
-    box(-16, -9, 29, 18, "#0e2242");
-    box(-14, -8, 26, 16, "#ffb619");
-    for (let i of [-12, 5]) for (let j of [-6, 2]) box(i, j, 4, 4, "#ffea7c");
-    box(-7, -7, 11, 14, "white");
-    box(-5, -4, 7, 8, "#16417a");
-    box(12, -3, 6, 6, "#0d2540");
-    box(15, -2, 3, 4, "#00ffca");
-    ctx.restore();
-    $(".read").textContent =
-      tr("Route") +
-      " " +
-      Math.min(100, Math.floor((100 * at) / points.length)) +
-      "% · " +
-      tr("Light") +
-      " " +
-      light.toFixed(1) +
-      " · " +
-      tr("Turn") +
-      " " +
-      turn.toFixed(1) +
-      " · B " +
-      (state.speed - turn).toFixed(1) +
-      " / C " +
-      (state.speed + turn).toFixed(1);
-  }
-  // Sample a signed light gradient across the edge ahead of the axle.
-  function step(dt) {
-    const sx = x + 16 * Math.cos(angle),
-      sy = y + 16 * Math.sin(angle);
-    let best = Infinity,
-      error = 0,
-      index = at;
-    for (let j = at - 4; j <= at + 38; j++) {
-      const p = points[(j + points.length) % points.length],
-        dx = p.x - sx,
-        dy = p.y - sy;
-      const dist = dx * dx + dy * dy;
-      if (dist < best) {
-        best = dist;
-        index = j;
-        error = dy * Math.cos(angle) - dx * Math.sin(angle);
-      }
-    }
-    at = Math.max(at, index - 16);
-    light = Math.max(0, Math.min(70, 35 - error * 3));
-    turn = (35 - light) * state.kp;
-    angle += turn * 0.23 * dt;
-    x += state.speed * 4 * Math.cos(angle) * dt;
-    y += state.speed * 4 * Math.sin(angle) * dt;
-    if (best > 225 || at >= points.length - 1) {
-      running = false;
-      $("#run").disabled = true;
-      $("#run").textContent = "Start";
-      draw();
-      if (best > 225)
-        $(".read").textContent =
-          "Line lost. Reduce speed or raise gain, then reset.";
-      else {
-        complete();
-        $(".read").textContent =
-          "100% · Robotics module activated. Try the other route.";
-      }
-    }
-  }
-  function tick(now) {
-    if (!running) return;
-    let dt = modal.open ? 0 : Math.min(0.06, (now - last) / 1000);
-    last = now;
-    while (dt > 0 && running) {
-      step(Math.min(0.01, dt));
-      dt -= 0.01;
-    }
-    if (running) {
-      draw();
-      frame = requestAnimationFrame(tick);
-    }
-  }
-  draw();
 }
 function arcade() {
   illustrate(8, []);
@@ -720,7 +499,14 @@ function arcade() {
   $(".controls").innerHTML =
     ["←", "↑", "↓", "→"]
       .map((k, i) => `<button data-move="${i}">${k}</button>`)
-      .join("") + " Arrow keys or WASD";
+      .join("") +
+    '<span>Arrow keys or WASD</span><button id="retryArcade">Reset</button>';
+  $("#retryArcade").onclick = () => {
+    cancelAnimationFrame(frame);
+    state.game = null;
+    save();
+    arcade();
+  };
   function draw() {
     illustrate(8, []);
     ctx.fillStyle = chips.length ? "#566285" : "#42ffd7";
@@ -774,6 +560,9 @@ function arcade() {
     if (!chips.length && x === 9 && y === 2) {
       complete();
       $(".read").textContent = "System restored. Access granted.";
+      document
+        .querySelectorAll("[data-move]")
+        .forEach((button) => (button.disabled = true));
       started = false;
     }
     draw();
@@ -836,12 +625,16 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) {
     stash = () => {};
+    stream?.dispose();
+    stream = null;
     restore();
     resumePage();
   }
 });
 function resumePage() {
-  if (location.hash === "#resume") go(state.at);
+  const stage = projectIds.indexOf(location.hash.slice(1));
+  if (stage >= 0) go(stage + 4);
+  else if (location.hash === "#resume") go(state.at);
   else landing();
 }
 resumePage();

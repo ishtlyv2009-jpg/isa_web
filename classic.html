@@ -9,6 +9,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="shared.css"></head>
+<link rel="stylesheet" href="projects.css">
 <body data-page="home">
   <a class="skip-link" href="#content">Skip to content</a>
   <!-- EDIT TEXT: Shell status, site name, and navigation labels. Repeat shared edits across the HTML pages. -->
@@ -23,7 +24,7 @@
           <p class="role">Information Technology Student<br>ADA University · Baku, Azerbaijan</p>
           <p class="lede">This portfolio covers three team projects from ADA University. We built transistor logic gates, brought Hour of AI to a school in Ramani, and programmed a LEGO robot to follow a line.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="html/projects.html">View projects</a>
+            <a class="btn btn-primary" href="#projects">View projects</a>
             <button class="btn" type="button" id="open-console-hero">Open console</button>
           </div>
         </div>
@@ -38,28 +39,7 @@
           </dl>
         </aside>
       </section>
-      <!-- EDIT TEXT: Project card titles and descriptions, followed by the console tip. -->
-      <section class="panel-grid" aria-label="Projects">
-        <a class="panel" href="html/project_1.html">
-          <span class="panel-id">01 / project_1</span>
-          <h2>Building Logic Gates</h2>
-          <p>Build logic with transistors and LEDs, then try the gates in the browser.</p>
-          <code>cd project_1</code>
-        </a>
-        <a class="panel" href="html/project_2.html">
-          <span class="panel-id">02 / project_2</span>
-          <h2>Hour of AI</h2>
-          <p>A school visit in Ramani with four laptops and a hands-on coding session.</p>
-          <code>cd project_2</code>
-        </a>
-        <a class="panel" href="html/project_3.html">
-          <span class="panel-id">03 / project_3</span>
-          <h2>Robotics</h2>
-          <p>A LEGO robot follows two routes using the same controller.</p>
-          <code>cd project_3</code>
-        </a>
-      </section>
-      <p class="hint">Gamified shortcut: open the console and type <kbd>cd project_1</kbd>, <kbd>cd project_2</kbd>, or <kbd>cd project_3</kbd>. <kbd>`</kbd> toggles the shell.</p>
+      <div id="projects"></div>
     </div>
   </main>
   <!-- EDIT TEXT: Footer credit and link labels. Change href to update a link destination. -->
@@ -76,6 +56,8 @@
       </a>
     </div>
   </footer>
-  <script src="world.js"></script><script src="languages.js"></script><script src="shared.js"></script><script src="script.js"></script>
+  <script src="world.js"></script><script src="languages.js"></script><script src="shared.js"></script>
+<script src="reports.js"></script>
+<script src="projects.js"></script><script src="script.js"></script>
 </body>
 </html>

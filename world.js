@@ -158,8 +158,8 @@ function skyline(night) {
   box(0, 0, 600, 360, shade);
 }
 
-function illustrate(n, active, leds = []) {
-  const c = document.querySelector(".stage canvas").getContext("2d");
+function illustrate(n, active, leds = [],canvas=document.querySelector(".stage canvas")) {
+  const c = canvas.getContext("2d");
   const dark = "#071029",
     blue = "#304e87",
     mint = "#58ffde",
