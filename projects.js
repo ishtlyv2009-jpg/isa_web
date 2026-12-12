@@ -143,6 +143,10 @@ function mountProjects(root, { start, onStage, onWin, awards, earned = {} }) {
       e.currentTarget.setAttribute("aria-expanded", !clue.hidden);
     };
   });
+  function resetHint(i) {
+    labs[i].querySelector(".clue").hidden = true;
+    labs[i].querySelector(".hintBtn").setAttribute("aria-expanded", "false");
+  }
   function finish(i) {
     if (journey) {
       onWin(i);
@@ -233,6 +237,7 @@ function mountProjects(root, { start, onStage, onWin, awards, earned = {} }) {
   };
   gate.querySelector(".reset").onclick = () => {
     state.bits = [0, 0];
+    resetHint(0);
     state.logic = 0;
     feedback(0, "");
     logic();
@@ -314,6 +319,7 @@ function mountProjects(root, { start, onStage, onWin, awards, earned = {} }) {
       }),
   );
   ai.querySelector(".reset").onclick = () => {
+    resetHint(1);
     state.ai = 0;
     feedback(1, "");
     classify();
@@ -380,7 +386,7 @@ function mountProjects(root, { start, onStage, onWin, awards, earned = {} }) {
       save();
       race();
     };
-    $("#reset").onclick = () => race();
+    $("#reset").onclick = () => { resetHint(2); race(); };
     $("#preset").onclick = () => {
       state.speed = 10;
       state.kp = 0.9;

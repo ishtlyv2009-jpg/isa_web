@@ -47,6 +47,12 @@ function restore() {
     state = JSON.parse(localStorage.getItem(key));
   } catch {}
   state ??= fresh();
+  // Older saves could reach Mission Complete via Skip.
+  if (!state.done[8]) {
+    delete state.done[9];
+    state.max = Math.min(state.max, 8);
+    state.at = Math.min(state.at, 8);
+  }
 }
 restore();
 function save() {
@@ -215,7 +221,7 @@ function navigation() {
   ][n];
   foot.innerHTML = `<button onclick="n?go(n-1):landing()">← Previous</button>
  <span>${num(n)} / 09 &nbsp; <progress max="10" value="${Object.keys(state.done).length}" aria-label="Journey progress"></progress> &nbsp; ${Object.keys(state.done).length} ✓ · ${points()} XP</span>
- ${!state.done[n] && n ? '<button onclick="go(n+1)">Skip challenge →</button>' : ""}
+ ${!state.done[n] && n && n !== 8 ? '<button onclick="go(n+1)">Skip challenge →</button>' : ""}
  <button class="primary" ${n && !state.done[n] ? "disabled" : ""} onclick="advance()">${next} →</button>`;
   $(".reward").textContent = state.done[n]
     ? awards[n] || "✓ Checkpoint complete"
@@ -236,13 +242,14 @@ function advance() {
 function showProjects(start) {
   main.classList.add("reading");
   main.innerHTML = '<div id="projects"></div>';
-  state.max = Math.max(state.max, 6);
+
   stream = mountProjects($("#projects"), {
     start: start - 4,
     awards,
     earned: state.done,
     onStage(index) {
       n = index + 4;
+      state.max = Math.max(state.max, n);
       document.body.dataset.chapter = n;
       $("#standard").href = "classic.html#" + projectIds[index];
       state.at = n;
@@ -265,6 +272,7 @@ function projectFooter() {
  <button class="primary" onclick="go(n+1)">${n === 6 ? tr("Future Vision") : tr("Continue")} →</button>`;
 }
 function go(i) {
+  if (i === 9 && !state.done[8]) i = 8;
   if (stream && i >= 4 && i <= 6) {
     stream.jump(i - 4);
     return;
@@ -488,12 +496,13 @@ function arcade() {
       [6, 1],
       [8, 4],
     ];
-  if (state.game) ({ chips, x, y, time, blocks } = state.game);
+  if (state.done[8]) {
+    chips = [];
+    x = 9;
+  } else if (state.game) ({ chips, x, y, time, blocks } = state.game);
+  const won = () => chips.length === 0 && x === 9 && y === 2;
   stash = () => {
-    state.game =
-      !chips.length && x === 9 && y === 2
-        ? null
-        : { chips, x, y, time, blocks };
+    state.game = won() ? null : { chips, x, y, time, blocks };
     save();
   };
   $(".controls").innerHTML =
@@ -504,7 +513,12 @@ function arcade() {
   $("#retryArcade").onclick = () => {
     cancelAnimationFrame(frame);
     state.game = null;
+    delete state.done[8];
+    delete state.done[9];
+    state.max = 8;
+    document.body.classList.remove("happy");
     save();
+    navigation();
     arcade();
   };
   function draw() {
@@ -513,7 +527,7 @@ function arcade() {
     ctx.fillRect(365, 85, 30, 30);
     ctx.fillStyle = "#021326";
     ctx.font = "bold 12px monospace";
-    ctx.fillText("ON", 373, 104);
+    if (x !== 9 || y !== 2) ctx.fillText("ON", 373, 104);
     for (const [a, b] of chips) {
       ctx.fillStyle = "#46ffd8";
       ctx.fillRect(a * 40 + 13, b * 40 + 13, 14, 14);
@@ -532,6 +546,10 @@ function arcade() {
       );
     });
     ctx.drawImage(sprite, x * 40, y * 40, 40, 40);
+    if (x === 9 && y === 2) {
+      ctx.fillStyle = chips.length ? "#a6b9d1" : "#42ffd7";
+      ctx.fillText("ON", 373, 85);
+    }
   }
   function check() {
     let msg = "";
@@ -556,10 +574,11 @@ function arcade() {
       (chips.length
         ? tr("Collect the mint squares.")
         : tr("Reach ON to repair ISA OS."));
-    if ($(".read").textContent !== message) $(".read").textContent = message;
-    if (!chips.length && x === 9 && y === 2) {
+    if (!won() && $(".read").textContent !== message) $(".read").textContent = message;
+    if (won()) {
+      state.game = null;
       complete();
-      $(".read").textContent = "System restored. Access granted.";
+      $(".read").textContent = "3/3 " + tr("fragments") + " · " + tr("System restored. Access granted.");
       document
         .querySelectorAll("[data-move]")
         .forEach((button) => (button.disabled = true));
@@ -576,10 +595,10 @@ function arcade() {
         (v[1] = Math.abs(((Math.floor(time / 560) + [1, 3, 0][i]) % 8) - 4)),
     );
     check();
-    frame = requestAnimationFrame(tick);
+    if (started) frame = requestAnimationFrame(tick);
   }
   window.moveByte = (i) => {
-    if (n !== 8 || modal.open || (!chips.length && x === 9 && y === 2)) return;
+    if (n !== 8 || modal.open || won()) return;
     if (!started) {
       started = true;
       last = performance.now();
@@ -588,6 +607,7 @@ function arcade() {
     x = Math.max(0, Math.min(9, x + [-1, 0, 0, 1][i]));
     y = Math.max(0, Math.min(4, y + [0, -1, 1, 0][i]));
     check();
+    stash();
   };
   document
     .querySelectorAll("[data-move]")
@@ -616,7 +636,7 @@ window.addEventListener("keydown", (e) => {
     "w",
     "s",
     "d",
-  ].indexOf({ KeyW: "w", KeyA: "a", KeyS: "s", KeyD: "d" }[e.code] || e.key);
+  ].indexOf({ KeyW: "w", KeyA: "a", KeyS: "s", KeyD: "d" }[e.code] || (e.key.length === 1 ? e.key.toLowerCase() : e.key));
   if (i >= 0) {
     e.preventDefault();
     moveByte(i % 4);

@@ -259,7 +259,7 @@ function illustrate(n, active, leds = [],canvas=document.querySelector(".stage c
     rect(0, 159, active.length * 100, 5, mint);
   }
   if (n === 3 || n === 8) {
-    for (let i = 0; i < 400; i += 16) {
+    for (let i = 0; i < 400; i += n === 8 ? 40 : 16) {
       rect(i, 0, 1, 200, "#142849");
       rect(0, i, 400, 1, "#142849");
     }
